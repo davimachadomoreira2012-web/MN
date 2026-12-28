@@ -1,6 +1,6 @@
-import numpy as np,subprocess
-sr=44100;D=59.4;N=int(sr*D);rng=np.random.default_rng(3)
-mus=np.zeros(N);fx=np.zeros(N)
+import numpy as np,json,subprocess
+TL=json.load(open('tl.json'));D=TL['D'];sr=44100;N=int(sr*D);rng=np.random.default_rng(3);mus=np.zeros(N);fx=np.zeros(N)
+I=lambda t:float(np.interp(t,TL['A'],TL['B']))
 def add(b,x,t,g=1):
     i=int(t*sr);x=x[:max(0,N-i)];b[i:i+len(x)]+=x*g
 tt=lambda d:np.arange(int(d*sr))/sr
@@ -31,20 +31,6 @@ def pad(ms,t0,d,g):
         f=440*2**((m-69)/12);add(mus,(np.sin(2*np.pi*f*t)+.5*np.sin(2*np.pi*f*1.004*t)+.2*np.sin(4*np.pi*f*t))*e,t0,g)
 C=[(48,[60,64,67]),(45,[57,60,64]),(41,[57,60,65]),(43,[59,62,67])]
 M=[72,None,76,79,None,76,74,None,72,None,69,72,None,76,72,None,69,None,72,77,None,76,72,None,74,None,71,74,79,None,74,None]
-seq(0,18.4,112,C,M)
-seq(18.5,23.5,76,[(45,[57,60,64]),(41,[57,60,65])],[76,None,None,72,None,None,69,None],.9,False)
-pad([33,45,48],23.6,5.4,.22);pad([32,44,47],28.9,4,.22);pad([33,45,52],32.8,3.9,.2)
-x=23.6;i=0
-while x<34.6:add(mus,bass([45,45,48,44][i%4],.3),x,.55);i+=1;x+=.33
-for a0,ms in((36.6,[57,60,64]),(38.9,[53,57,60]),(41.2,[55,59,62]),(43.4,[48,55,64])):pad(ms,a0,2.6,.075)
-for i,m in enumerate([76,72,69,72,77,72,69,65,74,71,67,71,76,72,67,64]):add(mus,pl(m,1,.3),36.7+i*.55,.2)
-seq(45.9,49.9,124,C,[x and x+0 for x in M],1.1)
-pad([44,47,50],50.0,6.8,.09)
-for i in range(12):add(mus,pl([56,59,62,59][i%4],.35),50.2+i*.54,.2)
-seq(56.95,58.9,124,C,M,1.1);add(mus,sum(pl(m,.8) for m in(48,60,64,67,72)),58.75,.25)
-# fx
-t=tt(3.6);roll=rng.standard_normal(len(t))*(.5+.5*np.sin(2*np.pi*22*t))*(.15+.85*t/3.6)
-k=np.ones(40)/40;add(fx,np.convolve(roll,k,'same'),1.05,.65)
 def cym(d=1.4):return hp(nz(d,3.5))
 def pop(f=500):t=tt(.12);return np.sin(2*np.pi*(f*t+2500*t*t))*np.exp(-t*28)
 def whoosh(d=.45):
@@ -53,25 +39,52 @@ def boom():t=tt(.5);return np.sin(2*np.pi*(45*t+5*(1-np.exp(-t*25))))*np.exp(-t*
 def ding(m=84):t=tt(1);f=440*2**((m-69)/12);return (np.sin(2*np.pi*f*t)+.4*np.sin(2*np.pi*2.76*f*t))*np.exp(-t*5)
 
 def thun(d=1.8):t=tt(d);x=np.convolve(rng.standard_normal(len(t)),np.ones(120)/120,'same')*9;return x*np.exp(-t*2.4)+nz(d,30)*.5
-for i in range(5):add(fx,pop(380+i*70),.05+i*.08,.3)
-t=tt(.5);add(fx,np.sin(2*np.pi*(420*t-330*t*t))*np.exp(-t*4),4.25,.35)
-for x in(5.3,7.25,9.05,11.5,15.2,18.4,23.4,27.5,36.5,41.2,49.9,56.85):add(fx,whoosh(),x,.55)
-for x in(11.9,14.5,16.4,21.9,31.4,37.55,43.45,47.9,53.85,56.95,57.6):add(fx,pop(400+rng.random()*250),x,.4)
-add(fx,ding(84),5.4,.2);add(fx,ding(88),5.6,.2)
-rain=lambda d:hp(rng.standard_normal(int(d*sr)))*np.minimum(1,np.minimum(tt(d)/.4,(d-tt(d))/.4))
-add(fx,rain(1.7),7.35,.07);add(fx,rain(21.2),25,.075)
-add(fx,thun(),10.72,.7)
-t=tt(.3)
-for x in(13.0,13.28):add(fx,np.sign(np.sin(2*np.pi*140*t))*np.exp(-t*5),x,.09)
-for i,m in enumerate((67,65,64,60)):add(fx,pl(m,.5),22.3+i*.16,.22)
-for x in(26.05,28.1,30.25,30.77,31.29,31.81,32.33):add(fx,thun(),x,.42)
-for i,m in enumerate((60,64,67,72,76,79,84)):add(fx,pl(m,.9,.6),46.3+i*.09,.3)
-add(fx,cym(),47.8,.35)
-add(fx,boom(),50.0,.45);add(fx,boom(),53.9,.7)
-t=tt(1.2);add(fx,(np.sin(2*np.pi*185*t)+np.sin(2*np.pi*262*t)+np.sin(2*np.pi*196*t))*np.exp(-t*2),53.9,.13)
-raw=subprocess.run(['ffmpeg','-v','error','-i','vo.mp3','-ar',str(sr),'-ac','1','-f','f32le','-'],capture_output=True).stdout
-vo=np.zeros(N);v=np.frombuffer(raw,np.float32)[:N];vo[:len(v)]=v
-env=np.convolve(np.abs(vo),np.ones(6000)/6000,'same');duck=1-.55*np.minimum(1,env/.05)
-out=vo*1.0+mus*.34*duck+fx*.42*(1-.25*np.minimum(1,env/.05))
-out*=np.minimum(1,(D-np.arange(N)/sr)/.4);out/=max(1,np.abs(out).max()/.97)
-subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(sr),'-ac','1','-i','-','-af','loudnorm=I=-14:TP=-1.5:LRA=9','-ar','48000','-ac','2','mix.wav'],input=out.astype(np.float32).tobytes())
+
+Tw=lambda:np.sin
+def passo():t=tt(.09);return np.sin(2*np.pi*(95-200*t)*t)*np.exp(-t*45)+hp(nz(.09,70))*.25
+def soluco():t=tt(.28);return np.sin(2*np.pi*(520*t+500*t*t))*np.exp(-t*12)*np.minimum(1,t/.02)*.35+hp(nz(.28,14))*.1
+def slide():t=tt(.5);return np.sin(2*np.pi*(420*t-330*t*t))*np.exp(-t*4)
+def up():t=tt(.4);return np.sin(2*np.pi*(400*t+900*t*t))*np.minimum(1,(.4-t)*9)*.3
+def erro():t=tt(.62);return np.sign(np.sin(2*np.pi*140*t))*np.exp(-(t%.3)*5)*.25
+def chord(ms,g,d=.5,br=.6):
+    x=np.zeros(int((len(ms)*g+1)*sr))
+    for i,m in enumerate(ms):y=pl(m,1,br);k=int(i*g*sr);x[k:k+len(y)]+=y[:len(x)-k]
+    return x
+def viva():
+    t=tt(1.8);n=np.convolve(rng.standard_normal(len(t)),np.ones(9)/9,'same')*np.minimum(1,t/.15)*np.exp(-t*1.3)
+    for _ in range(45):
+        k=int(rng.random()*1.5*sr);y=hp(nz(.04,110))*.8;n[k:k+len(y)]+=y[:len(n)-k]
+    return n
+def revela():t=tt(1.2);return (np.sin(2*np.pi*185*t)+np.sin(2*np.pi*262*t)+np.sin(2*np.pi*196*t))*np.exp(-t*2.2)*.35+np.pad(boom(),(0,len(t)-len(boom())))
+def rangef():t=tt(.35);return np.sin(2*np.pi*(700*t+60*np.sin(2*np.pi*13*t)/13))*np.sin(np.pi*t/.35)*.18
+S=dict(pop=lambda:pop(400+rng.random()*250)*.4,slide=lambda:slide()*.4,ding=lambda:ding(84)*.28,up=up,plim=lambda:ding(91)*.2,trovao=lambda:thun()*.55,erro=erro,triste=lambda:chord([67,65,64,60],.17)*.3,
+ whoosh=lambda:whoosh(.3)*.9,boom=lambda:boom()*.7,passo=lambda:passo()*.6,soluco=soluco,arco=lambda:chord([60,64,67,72,76,79,84],.09)*.32,viva=lambda:viva()*.5,prato=lambda:cym()*.35,range=rangef,revela=lambda:revela()*.6,xiu=lambda:hp(nz(.6,5))*.25)
+for e in TL['ev']:
+    x=S[e['snd']]();t=e['t']-(.12 if e['snd']=='whoosh' else 0);add(fx,x,max(0,t),e['g'])
+C=[(48,[60,64,67]),(45,[57,60,64]),(41,[57,60,65]),(43,[59,62,67])]
+M=[72,None,76,79,None,76,74,None,72,None,69,72,None,76,72,None,69,None,72,77,None,76,72,None,74,None,71,74,79,None,74,None]
+seq(0,I(7.3),112,C,M)
+pad([57,60,64],I(7.3),I(9.1)-I(7.3)+.3,.09)                      # triste
+x=I(9.08)
+while x<I(10.42):add(mus,bass(41,.2),x,.8);x+=.17               # raiva crescendo
+seq(I(11.55),I(18.4),112,C,M)
+seq(I(18.5),I(23.4),76,[(45,[57,60,64]),(41,[57,60,65])],[76,None,None,72,None,None,69,None],.9,False)
+p=[I(x) for x in(23.6,28.9,32.8,36.6)]
+for ms,x0,x1 in(([33,45,48],p[0],p[1]),([32,44,47],p[1],p[2]),([33,45,52],p[2],p[3])):pad(ms,x0,x1-x0+.4,.22)
+x=p[0];i=0
+while x<I(34.6):add(mus,bass([45,45,48,44][i%4],.3),x,.55);i+=1;x+=.31
+q=[I(x) for x in(36.7,38.9,41.3,43.4,45.8)]
+for k,ms in enumerate(([57,60,64],[53,57,60],[55,59,62],[48,55,64])):pad(ms,q[k],q[k+1]-q[k]+.4,.075)
+for i,m in enumerate([76,72,69,72,77,72,69,65,74,71,67,71,76,72,67,64]):add(mus,pl(m,1,.3),q[0]+i*(q[4]-q[0])/16,.2)
+seq(I(46.46),I(49.9),124,C,M,1.1)
+z=I(50.0);z1=I(53.7);pad([44,47,50],z,I(56.8)-z,.09);x=z;i=0
+while x<z1:add(mus,pl([56,59,62,59][i%4],.35),x,.2);i+=1;x+=.36
+seq(I(56.9),D-.7,124,C,M,1.1);add(mus,sum(pl(m,.8) for m in(48,60,64,67,72)),D-.68,.25)
+rn=lambda d:hp(rng.standard_normal(int(d*sr)))*np.minimum(1,np.minimum(tt(d)/.4,(d-tt(d))/.4))
+add(fx,rn(I(9.05)-I(7.35)),I(7.35),.07);add(fx,rn(I(46.3)-I(25)),I(25),.075)
+v=np.fromfile('vo.f32',np.float32);vo=np.zeros(N);vo[:min(N,len(v))]=v[:N]
+# nivela trechos sussurrados sem matar a emocao
+env=np.sqrt(np.convolve(vo**2,np.ones(26460)/26460,'same'));vo*=np.clip((.11/np.maximum(env,.02))**.45,.8,1.9)
+e2=np.minimum(1,np.convolve(np.abs(vo),np.ones(6000)/6000,'same')/.05)
+o=vo+mus*.32*(1-.55*e2)+fx*.5*(1-.2*e2);o*=np.minimum(1,(D-np.arange(N)/sr)/.4);o=np.tanh(o/max(1,np.abs(vo).max())*1.0)
+subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(sr),'-ac','1','-i','-','-af','loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-ac','2','mix.wav'],input=o.astype(np.float32).tobytes())

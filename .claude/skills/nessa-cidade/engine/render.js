@@ -1,10 +1,10 @@
 const {chromium}=require('playwright'),fs=require('fs'),{spawn}=require('child_process');
 const FIX={'perfeito.':'prefeito.','Barbante.':'barbante.','2?':'dois?','raio.':'raio!','gigante.':'gigante!','perguntei,':'perguntei:','sumiu.':'sumiu!','esquisito.':'esquisito!'};
-let w=JSON.parse(fs.readFileSync('words.json')).map(([a,b,d])=>[FIX[a]||a,b,d]);
+const TLJ=JSON.parse(fs.readFileSync('tl.json'));let w=TLJ.W.map(([a,b,d])=>[FIX[a]||a,b,d]);
 const caps=[];let cur=[];const flush=()=>{if(cur.length)caps.push({w:cur,a:cur[0][1]});cur=[]};
 for(const x of w){if(cur.length&&(cur.length>=3||[...cur,x].map(q=>q[0]).join(' ').length>17))flush();cur.push(x);if(/[.,?!:]$/.test(x[0]))flush()}flush();
-caps.forEach((k,i)=>k.b=Math.min(caps[i+1]?caps[i+1].a:58.2,k.w.at(-1)[2]+.5));
-(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://'+__dirname+'/film.html');await p.evaluate(async k=>{CAP=k;await document.fonts.load('900 40px Inter')},caps);
+caps.forEach((k,i)=>k.b=Math.min(caps[i+1]?caps[i+1].a:TLJ.D-.9,k.w.at(-1)[2]+.5));
+(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://'+__dirname+'/film.html');await p.evaluate(async([k,tl])=>{CAP=k;TL=tl;await document.fonts.load('900 40px Inter')},[caps,TLJ]);
  const m=process.argv[2];if(m=='s'){const ts=process.argv[3].split(',').map(Number);await p.evaluate(({ts})=>{const o=document.createElement('canvas');const n=Math.ceil(ts.length/2);o.width=360*Math.min(6,ts.length);o.height=640*Math.ceil(ts.length/6);const x=o.getContext('2d');ts.forEach((t,i)=>{frame(t);x.drawImage(document.getElementById('c'),(i%6)*360,Math.floor(i/6)*640,360,640)});window.O=o.toDataURL('image/jpeg',.88)},{ts});fs.writeFileSync('sheet.jpg',Buffer.from((await p.evaluate(()=>O)).split(',')[1],'base64'))}
  else{const [i0,i1,out]=[+process.argv[3],+process.argv[4],process.argv[5]];const f=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-c:v','mjpeg','-r','30','-i','-','-c:v','libx264','-crf','16','-preset','veryfast','-pix_fmt','yuv420p',out],{stdio:['pipe','inherit','inherit']});for(let i=i0;i<i1;i++){const d=await p.evaluate(t=>{frame(t);return document.getElementById('c').toDataURL('image/jpeg',.95)},i/30);if(!f.stdin.write(Buffer.from(d.split(',')[1],'base64')))await new Promise(r=>f.stdin.once('drain',r))}f.stdin.end();await new Promise(r=>f.on('close',r))}
  await b.close()})();

@@ -16,7 +16,12 @@ Medido em 4 vídeos de referência (76 a 176 s). História, falas e personagens 
 
 ## Voz
 - Voz de biblioteca licenciada, português do Brasil. Nunca clonar a voz de alguém sem autorização.
-- Voz escolhida: **A CONFIRMAR** (candidatas: Diego, Will, Marcio, Yuri).
+- Voz oficial de quem narra: **Will**, vidIQ `CstacWqMhJQlnfLPxRG4`. Outros papéis: menina = Keren
+  `33B4UnXyTNbgLmdEDh5P`; homem adulto = Diego `rpNe0HOx7heUulPiOEaG`. Usar o modo `dialogue` (1 crédito por 100 letras).
+- **A emoção segue a cena.** Antes de gravar, olhar o que acontece em cada cena e marcar a fala: alegre no sol,
+  [sad, slow] na chuva, [angry, building up] e [shouting] no raio, [urgent, fast] na fuga, [gentle, whispering]
+  ao consolar, [suspenseful, whispering] antes da revelação, [deadpan] ou [mischievous] em "Menos eu".
+  Conferir depois: o tom médio tem que variar bastante entre cenas (ep. 1: 98 a 250 Hz).
 - 145-165 palavras/min com suspense; até 230 em história longa e densa.
 - Falar com vontade: tom sobe e desce bastante, ênfase em UMA palavra por frase, pausa curta (0,25-0,6 s)
   antes da revelação. Marcações: [intense], [excited], [whispers], [sad]; MAIÚSCULA na palavra forte.
@@ -40,9 +45,14 @@ Medido em 4 vídeos de referência (76 a 176 s). História, falas e personagens 
 - Nada importante nos 370 px de baixo nem nos 140 px da direita (interface do TikTok).
 
 ## Motor (engine/)
-Exemplo completo do episódio 1. `film.html` desenha o quadro de um tempo `t`; `render.js s 1,2,3` gera
-uma folha de prévia e `render.js r <início> <fim> saida.mp4` renderiza quadros (dividir em 4 processos);
-`audio.py` cria trilha e efeitos por código e precisa da narração em `vo.mp3`. `words.json` = tempos das palavras.
+Exemplo completo do episódio 1. Precisa da narração em `vo.mp3` e dos tempos das palavras em `words.json`.
+1. `build.py` abre pausas para os efeitos e gera `tl.json`: a lista única de eventos, cortes, palavras e volume da voz.
+2. `film.html` desenha o quadro lendo `tl.json` (textos como "CABUM!", tremor, borrão nos cortes, boca pela voz).
+3. `audio.py` toca os sons lendo o mesmo `tl.json`.
+4. `render.js s 1,2,3` gera a folha de prévia; `render.js r <início> <fim> saida.mp4` renderiza (dividir em 4 processos).
+
+As cenas foram escritas no tempo de `old.json`; `build.py` converte para a narração atual palavra por palavra.
+As correções de transcrição no começo de `build.py` valem só para este episódio.
 
 ## Antes de publicar
 Mostrar o vídeo e esperar o "sim". Marcar como conteúdo feito com IA.

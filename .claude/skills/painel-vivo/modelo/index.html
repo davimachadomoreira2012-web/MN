@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><meta charset="utf-8"><title>Painel Vivo</title>
+<style>
+:root{--fundo:#0b0c10;--card:#15171e;--linha:#2a2d38;--txt:#f5f6fa;--fraco:#8b90a0;--cor:#3d8bff;--ok:#2fd07a}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;background:var(--fundo);color:var(--txt);font-family:Inter,sans-serif}
+.mono{font-family:"JetBrains Mono",monospace}
+#grade{position:absolute;inset:0;background:linear-gradient(#ffffff07 1px,transparent 1px) 0 0/90px 90px,linear-gradient(90deg,#ffffff07 1px,transparent 1px) 0 0/90px 90px}
+#topo{position:absolute;left:90px;right:90px;top:290px;display:flex;justify-content:space-between;font-size:28px;color:var(--fraco)}
+#topo b{color:var(--txt)}#etapa{color:var(--cor)}
+#quadro{position:absolute;left:90px;top:350px;width:900px;height:1080px;border:2px solid var(--linha);overflow:hidden;background:radial-gradient(circle at 50% 35%,#192641,#0e1016 70%)}
+.canto{position:absolute;width:20px;height:20px;background:var(--cor)}
+#cena{position:absolute;inset:0;transform-origin:50% 40%}
+#legenda{position:absolute;left:0;right:0;bottom:64px;text-align:center;font-size:60px;font-weight:800;letter-spacing:-1.5px;text-shadow:0 4px 24px #000}
+#legenda span{display:inline-block;margin:0 9px}#legenda .d{color:var(--cor)}
+#passos{position:absolute;left:90px;right:90px;top:1456px;display:flex;gap:12px}
+#passos i{flex:1;height:7px;background:var(--linha);overflow:hidden}#passos i u{display:block;height:100%;background:var(--cor)}
+.card{position:absolute;background:var(--card);border:2px solid var(--linha);border-radius:26px;box-shadow:0 30px 80px #0009;overflow:hidden}
+.barra{height:70px;border-bottom:2px solid var(--linha);display:flex;align-items:center;gap:12px;padding:0 26px;font-size:26px;color:var(--fraco)}
+.barra i{width:16px;height:16px;border-radius:50%;background:#444957}
+</style>
+<body><div id="grade"></div>
+<div id="topo" class="mono"><span><b id="marca"></b></span><span id="etapa"></span></div>
+<div id="quadro"><div id="cena"></div><div id="legenda"></div></div>
+<div class="canto" style="left:82px;top:342px"></div><div class="canto" style="left:978px;top:342px"></div>
+<div class="canto" style="left:82px;top:1418px"></div><div class="canto" style="left:978px;top:1418px"></div>
+<div id="passos"></div>
+<script>
+// Tudo é função do tempo: nada de Math.random, Date ou animação CSS.
+const lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,ini,dur=.5)=>1-Math.pow(1-lim((t-ini)/dur),3);           // entrada suave
+const mola=(t,ini)=>{const x=t-ini;return x<=0?0:1-Math.exp(-9*x)*Math.cos(11*x)}; // entrada com mola
+const digita=(s,t,ini,cps=26)=>s.slice(0,Math.floor(Math.max(0,t-ini)*cps));
+const barra=n=>`<div class="barra mono"><i></i><i></i><i></i><span style="margin-left:10px">${n}</span></div>`;
+</script>
+<script src="cenas.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+$('marca').textContent=VIDEO.marca;document.documentElement.style.setProperty('--cor',VIDEO.cor);
+$('passos').innerHTML=VIDEO.cenas.map(()=>'<i><u></u></i>').join('');
+let ini=0;for(const c of VIDEO.cenas){c.ini=ini;ini+=c.dur}window.DURACAO=ini;
+window.EVENTOS=VIDEO.cenas.flatMap(c=>[[c.ini,'whoosh'],...(c.sons||[]).map(([s,n])=>[c.ini+s,n])]);
+window.quadro=T=>{
+  const i=Math.max(0,VIDEO.cenas.findLastIndex(c=>T>=c.ini)),c=VIDEO.cenas[i],t=T-c.ini;
+  $('etapa').textContent=c.etapa;
+  $('cena').innerHTML=c.desenha(t);
+  const e=i?p(t,0,.35):1,s=i==VIDEO.cenas.length-1?0:lim((t-c.dur+.2)/.2);
+  $('cena').style.opacity=e*(1-s);
+  $('cena').style.transform=`scale(${.93+.07*e+.03*t/c.dur+.08*s})`;
+  const bloco=c.legenda.findLast(b=>t>=b[0]);
+  $('legenda').innerHTML=bloco?bloco[1].split(' ').map((w,k)=>{
+    const d=w.startsWith('*'),a=(i==0&&k==0)?1:p(t,bloco[0]+k*.11,.2);
+    return `<span class="${d?'d':''}" style="opacity:${a};transform:translateY(${(1-a)*26}px)">${w.replace('*','')}</span>`}).join(''):'';
+  document.querySelectorAll('#passos u').forEach((u,k)=>u.style.width=100*lim((T-VIDEO.cenas[k].ini)/VIDEO.cenas[k].dur)+'%');
+};
+quadro(0);
+</script>

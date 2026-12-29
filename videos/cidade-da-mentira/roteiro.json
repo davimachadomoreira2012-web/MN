@@ -144,121 +144,141 @@
    "quem": "N",
    "texto": "Nessa cidade, mentir *acende a luz da sua *casa!",
    "emocao": "intense, surprising, energetic",
-   "pausa": 0.25
+   "pausa": 0.25,
+   "tomada": 1
   },
   {
    "quem": "N",
    "texto": "A vizinha disse que *amou o presente... *acendeu. O prefeito jurou que ia consertar a rua... acendeu a prefeitura *inteira!",
    "emocao": "playful, funny, building up",
-   "pausa": 0.3
+   "pausa": 0.3,
+   "tomada": 0
   },
   {
    "quem": "N",
    "texto": "Mas uma casa, no alto do *morro, ficava acesa *todas as noites. Diziam que ali morava a *maior mentirosa do mundo.",
    "emocao": "mysterious, low voice, gossiping",
-   "pausa": 0.35
+   "pausa": 0.35,
+   "tomada": 0
   },
   {
    "quem": "N",
    "texto": "Na casa da Lia, a luz só acendeu *uma vez. Foi quando ela perguntou:",
    "emocao": "soft, intimate, slower",
-   "pausa": 0.15
+   "pausa": 0.15,
+   "tomada": 1
   },
   {
    "quem": "S",
    "texto": "Mãe, cadê o meu *pai?",
    "emocao": "innocent, curious, gentle",
-   "pausa": 0.25
+   "pausa": 0.25,
+   "tomada": 1
   },
   {
    "quem": "N",
    "texto": "Viajando, respondeu a mãe. E a casa inteira *brilhou.",
    "emocao": "sad, quiet, meaningful",
-   "pausa": 0.4
+   "pausa": 0.4,
+   "tomada": 1
   },
   {
    "quem": "N",
    "texto": "Então, numa noite, Lia subiu o morro para *descobrir a verdade.",
    "emocao": "determined, adventurous, whispering at the end",
-   "pausa": 0.2
+   "pausa": 0.2,
+   "tomada": 1
   },
   {
    "quem": "S",
    "texto": "Por que a senhora mente *tanto?",
    "emocao": "curious, clear, asking a direct question",
-   "pausa": 0.4
+   "pausa": 0.4,
+   "tomada": 3
   },
   {
    "quem": "N",
    "texto": "A velhinha não se ofendeu. Só apontou para o *mar... *preto, sem farol, sem *estrela.",
    "emocao": "slow, suspenseful, melancholic",
-   "pausa": 0.25
+   "pausa": 0.25,
+   "tomada": 0
   },
   {
    "quem": "M",
    "texto": "Meu filho saiu para *pescar... e não achou o caminho de *volta.",
    "emocao": "elderly woman, gentle, tired, holding back tears",
-   "pausa": 0.45
+   "pausa": 0.45,
+   "tomada": 1
   },
   {
    "quem": "N",
    "texto": "Por isso, toda noite, ela ia até a janela e contava a *mesma mentira.",
    "emocao": "tender, revealing a secret",
-   "pausa": 0.3
+   "pausa": 0.3,
+   "tomada": 0
   },
   {
    "quem": "M",
    "texto": "Eu não sinto *falta dele.",
    "emocao": "elderly woman, whispering, voice breaking",
-   "pausa": 0.35
+   "pausa": 0.35,
+   "tomada": 0
   },
   {
    "quem": "N",
    "texto": "E a casa virava um *farol!",
    "emocao": "awed, emotional, bright",
-   "pausa": 0.45
+   "pausa": 0.45,
+   "tomada": 0
   },
   {
    "quem": "N",
    "texto": "Foi aí que Lia viu a *foto na parede. O filho dela... era o *pai de Lia.",
    "emocao": "shocked, breathless, slow reveal",
-   "pausa": 0.5
+   "pausa": 0.5,
+   "tomada": 0
   },
   {
    "quem": "N",
    "texto": "Uma casa só era *pouco. Mas... e *todas juntas?",
    "emocao": "thinking, then sudden idea, hopeful",
-   "pausa": 0.2
+   "pausa": 0.2,
+   "tomada": 1
   },
   {
    "quem": "S",
-   "texto": "Mintam, gente! *Mintam!",
-   "emocao": "excited, loud, clear, calling everybody",
-   "pausa": 0.25
+   "texto": "*Mintam, gente! Todo mundo, *mintam!",
+   "emocao": "excited girl calling everybody, clear diction",
+   "pausa": 0.25,
+   "dito": "Míntão, gente! Todo mundo, míntão!"
   },
   {
    "quem": "N",
    "texto": "Eu *adoro segunda-feira! Eu *nunca choro em filme! E, rua por rua, a cidade inteira *acendeu!",
    "emocao": "joyful, funny, then triumphant and loud",
-   "pausa": 0.6
+   "pausa": 0.6,
+   "tomada": 0
   },
   {
    "quem": "N",
    "texto": "Silêncio. Só o barulho das *ondas. Até que, lá no *fundo...",
    "emocao": "quiet, low voice, very slow, suspenseful",
-   "pausa": 0.7
+   "pausa": 0.7,
+   "tomada": 2
   },
   {
    "quem": "P",
    "texto": "Eu vi a *luz.",
    "emocao": "exhausted, moved, relieved",
-   "pausa": 2.0
+   "pausa": 2.0,
+   "tomada": 0
   },
   {
    "quem": "N",
    "texto": "Nessa cidade, toda mentira acende uma luz. Mas só a *saudade... mostra o caminho de *casa.",
    "emocao": "warm, wise, emotional, slow final line",
-   "pausa": 0.2
+   "pausa": 0.2,
+   "tomada": 1
   }
  ]
 }

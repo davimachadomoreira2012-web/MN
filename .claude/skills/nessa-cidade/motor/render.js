@@ -1,0 +1,9 @@
+const {chromium}=require('playwright'),fs=require('fs'),{spawn}=require('child_process');
+const TLJ=JSON.parse(fs.readFileSync('tl.json')),w=TLJ.W,caps=[];let cur=[];const flush=()=>{if(cur.length)caps.push({w:cur,a:cur[0][1]});cur=[]};
+for(const x of w){if(cur.length&&(cur.length>=3||[...cur,x].map(q=>q[0]).join(' ').length>17))flush();cur.push(x);if(/[.,?!:…]$/.test(x[0]))flush()}flush();
+caps.forEach((k,i)=>k.b=Math.min(caps[i+1]?caps[i+1].a:TLJ.HIT,k.w.at(-1)[2]+.4));
+(async()=>{const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>console.log('ERRO',e.message));await p.goto('file://'+__dirname+'/film.html');await p.evaluate(async([k,tl])=>{CAP=k;TL=tl;await document.fonts.load('900 40px Inter');await document.fonts.load('italic 700 40px Inter')},[caps,TLJ]);
+ if(process.argv[2]=='s'){const [n0,n1,out]=[+process.argv[3],+process.argv[4],process.argv[5]];const ts=[];for(let k=n0;k<n1;k++){const a=TLJ.cuts[k],e=TLJ.cuts[k+1]??TLJ.D;ts.push(a+(e-a)*.4,a+(e-a)*.88)}
+  const d=await p.evaluate(ts=>{const o=document.createElement('canvas');o.width=270*8;o.height=480*Math.ceil(ts.length/8);const x=o.getContext('2d');ts.forEach((t,i)=>{frame(t);x.drawImage(document.getElementById('c'),(i%8)*270,Math.floor(i/8)*480,270,480)});return o.toDataURL('image/jpeg',.88)},ts);fs.writeFileSync(out,Buffer.from(d.split(',')[1],'base64'))}
+ else{const [i0,i1,out]=[+process.argv[3],+process.argv[4],process.argv[5]];const f=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-c:v','mjpeg','-r','30','-i','-','-c:v','libx264','-crf','17','-preset','veryfast','-pix_fmt','yuv420p',out],{stdio:['pipe','inherit','inherit']});for(let i=i0;i<i1;i++){const d=await p.evaluate(t=>{frame(t);return document.getElementById('c').toDataURL('image/jpeg',.95)},i/30);if(!f.stdin.write(Buffer.from(d.split(',')[1],'base64')))await new Promise(r=>f.stdin.once('drain',r))}f.stdin.end();await new Promise(r=>f.on('close',r))}
+ await b.close()})();

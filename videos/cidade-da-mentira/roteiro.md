@@ -5,7 +5,7 @@
 - **Personagens, com vozes já salvas:** Lia (`S`), velhinha (`M`, com direção de idosa) e homem do barco (`P`)
 - **Formato:** vertical 1080x1920, desenho 2D, história fechada
 - **Marcações:** `*` antes da palavra indica ênfase; a emoção fica em inglês porque é a instrução enviada à voz
-- **Situação:** só roteiro. Nenhum áudio ou vídeo foi gerado
+- **Situação:** vídeo pronto em `cidade-da-mentira.mp4` (1min32). Os tempos das cenas abaixo são os estimados antes da gravação
 
 **Resumo:** nessa cidade, cada mentira acende a casa de quem mente. Lia sobe o morro para descobrir por que uma casa nunca se apaga e descobre que aquela mentira é um farol.
 
@@ -104,7 +104,7 @@ _Emoção: shocked, breathless, slow reveal_
 **NARRADOR (voz 4):** "Uma casa só era *pouco. Mas... e *todas juntas?"  
 _Emoção: thinking, then sudden idea, hopeful_
 
-**LIA (voz menina):** "Mintam, gente! *Mintam!"  
+**LIA (voz menina):** "Gente, todo mundo *mentindo! *Agora!"  
 _Emoção: shouting, urgent, excited_
 
 **NARRADOR (voz 4):** "Eu *adoro segunda-feira! Eu *nunca choro em filme! E, rua por rua, a cidade inteira *acendeu!"  

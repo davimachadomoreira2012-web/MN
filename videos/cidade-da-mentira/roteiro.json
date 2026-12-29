@@ -247,10 +247,10 @@
   },
   {
    "quem": "S",
-   "texto": "*Mintam, gente! Todo mundo, *mintam!",
-   "emocao": "excited girl calling everybody, clear diction",
+   "texto": "Gente, todo mundo *mentindo! *Agora!",
+   "emocao": "excited, loud, clear, calling everybody",
    "pausa": 0.25,
-   "dito": "Míntão, gente! Todo mundo, míntão!"
+   "tomada": 1
   },
   {
    "quem": "N",

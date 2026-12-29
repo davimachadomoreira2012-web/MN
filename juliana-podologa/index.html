@@ -54,167 +54,173 @@ const WHATSAPP_MENSAGEM = "Olá, Juliana! Vi seu site e quero agendar uma avalia
 </script>
 
 <style>
+/* Página montada só com componentes favoritos da galeria do Davi:
+   topo      = Hero editorial de autora (46930)
+   sobre     = Sobre com faixa de bolhas (36129)
+   serviços  = Cards de destino com tilt (7732)
+   agenda    = Agenda do dia (47855) */
+@font-face { font-family: "Anton"; src: url("fonts/anton.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Gabarito"; src: url("fonts/gabarito.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
 @font-face { font-family: "Atkinson"; src: url("fonts/atkinson.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 /* Algarismos sem o zero cortado, para telefone e CEP ficarem mais claros */
 @font-face { font-family: "Algarismos"; src: url("fonts/gabarito.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+30-39; }
 
-:root {
-  --tinta: #0f3b37;      /* texto */
-  --tinta-suave: #3d605b;
-  --verde: #0b6b5f;      /* botões e links */
-  --verde-escuro: #084f47;
-  --agua: #7fd0bd;       /* destaques da ilustração */
-  --menta: #cdeee2;
-  --nevoa: #eff9f5;
-  --branco: #fff;
-  --titulo: "Gabarito", "Trebuchet MS", sans-serif;
-  --texto: "Algarismos", "Atkinson", Verdana, sans-serif;
-  --lado: clamp(1.25rem, 5vw, 4rem);
-  --secao: clamp(4rem, 9vw, 7.5rem);
-}
-
+:root { --ink: #0f3b37; --mut: #3d605b; --acc: #0b6b5f; --acc2: #084f47; --menta: #cdeee2; --nevoa: #eff9f5; --lado: clamp(1.25rem, 5vw, 4.5rem);
+  --nome: "Anton", Impact, "Arial Narrow", sans-serif; --titulo: "Gabarito", "Trebuchet MS", sans-serif; --texto: "Algarismos", "Atkinson", Verdana, sans-serif; }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; font: 400 1.125rem/1.6 var(--texto); color: var(--tinta); background: var(--branco); }
-h1, h2, h3, h4, p, ol, ul { margin: 0; padding: 0; }
-ol, ul { list-style: none; }
-h1, h2, h3, h4 { font-family: var(--titulo); line-height: 1.1; text-wrap: balance; }
-h2 { font-size: clamp(2rem, 4.6vw, 3.25rem); font-weight: 700; letter-spacing: -.02em; }
-p { text-wrap: pretty; }
-a { color: var(--verde); }
-svg { display: block; }
-:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; border-radius: 6px; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--ink); font: 1.125rem/1.55 var(--texto); }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+h2 { font: 800 clamp(2rem, 4.4vw, 3.25rem)/1.05 var(--titulo); letter-spacing: -.02em; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.pular { position: absolute; left: 1rem; top: -5rem; z-index: 30; padding: .75rem 1.25rem; background: var(--ink); color: #fff; }
+.pular:focus { top: .5rem; }
 
-.miolo { max-width: 74rem; margin-inline: auto; padding-inline: var(--lado); }
-.secao { padding-block: var(--secao); }
-.pular { position: absolute; left: 1rem; top: -5rem; z-index: 20; padding: .75rem 1.25rem; background: var(--tinta); color: var(--branco); }
-.pular:focus { top: 1rem; }
+/* ---------- Hero editorial de autora (46930) ---------- */
+.nav { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; padding: .5rem var(--lado); background: var(--menta); font-size: 1rem; }
+.nav .lk { display: flex; align-items: center; gap: clamp(.9rem, 2.4vw, 1.9rem); }
+.nav .lk a { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; text-decoration: none; }
+.nav .lk a:hover { color: var(--acc); text-decoration: underline; text-underline-offset: .3em; }
+.logo { font: 400 1.375rem/1 var(--nome); color: var(--acc); white-space: nowrap; }
+.ct { justify-self: end; display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; padding: .3rem .45rem .3rem 1.1rem; border: 1.5px solid var(--ink); border-radius: 99px; color: inherit; font-weight: 700; text-decoration: none; }
+.ct:hover { background: #fff; }
+.ct i { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--acc); color: #fff; }
+.ct svg { width: 1.2rem; height: 1.2rem; }
 
-.botao { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; min-height: 3.5rem; padding: .85rem 1.75rem; border-radius: 99px; background: var(--verde); color: var(--branco); font: 600 1.125rem/1.2 var(--titulo); text-decoration: none; transition: background-color .15s; }
-.botao:hover { background: var(--verde-escuro); }
-.botao:focus-visible { border-radius: 99px; }
-.botao svg { width: 1.5rem; height: 1.5rem; flex: none; }
+.hero { position: relative; height: clamp(38rem, calc(100svh - 3.75rem), 50rem); overflow: hidden; background: var(--menta); }
+.nm { position: absolute; inset: 1.5rem 0 auto; text-align: center; font: 400 clamp(7rem, 17vw, 16rem)/.98 var(--nome); user-select: none; }
+.nm span { display: block; }
+.wrap2 { position: relative; }
+.l1 { color: var(--acc); transform: translateX(-9%); }
+.l2 { margin-top: .1em; color: transparent; -webkit-text-stroke: 2.5px var(--ink); transform: translateX(13%); }
+.nm .fill { position: absolute; inset: 0; -webkit-mask: radial-gradient(circle 130px at var(--x, -300px) var(--y, -300px), #000 98%, transparent); mask: radial-gradient(circle 130px at var(--x, -300px) var(--y, -300px), #000 98%, transparent); }
+.fill .l1, .fill .l2 { color: var(--ink); -webkit-text-stroke: 0; }
+.fig { position: absolute; left: 50%; bottom: -5.5rem; width: min(27rem, 36vw); transform: translateX(-50%); z-index: 3; }
+.side { position: absolute; left: var(--lado); bottom: 2.25rem; width: max(18.5rem, 25%); z-index: 4; }
+.side .quem { font: 700 1.625rem/1.1 var(--titulo); }
+.side hr { width: 2.5rem; margin: .8rem 0; border: 0; border-top: 3px solid var(--acc); }
+.junto { white-space: nowrap; }
+.zap { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 3.4rem; margin-top: 1.25rem; padding: .7rem 1.5rem; border-radius: 99px; background: var(--acc); color: #fff; font: 600 1.125rem/1.2 var(--titulo); text-decoration: none; }
+.zap:hover { background: var(--acc2); }
+.zap svg { width: 1.5rem; height: 1.5rem; flex: none; }
+.books { position: absolute; right: var(--lado); top: 53%; width: 5.6rem; height: 7.6rem; perspective: 700px; z-index: 2; }
+.book { position: relative; width: 5.6rem; height: 7.6rem; transform-style: preserve-3d; animation: bk 4s ease-in-out 6; }
+.cov { position: absolute; inset: 0; padding: .65rem .6rem; background: var(--bc, #fff); box-shadow: inset 4px 0 0 #0002, 4px 6px 12px -4px #0006; color: var(--ink); font: 400 1rem/1.15 var(--nome); transform: translateZ(6px); }
+.cov::after { content: ""; position: absolute; left: .9rem; right: .9rem; bottom: .8rem; height: 1.7rem; border-radius: 30px 30px 0 0; background: var(--sc, var(--acc)); }
+.book::before { content: ""; position: absolute; top: 0; bottom: 0; left: -6px; width: 12px; background: #0003; transform: rotateY(-90deg); }
+.letter { position: absolute; right: var(--lado); bottom: 0; z-index: 4; display: block; width: min(19rem, 26%); min-height: 11rem; padding: 1.1rem 1.25rem; background: #fff; box-shadow: 0 -8px 30px -12px #0003; color: inherit; text-decoration: none; }
+.letter b { font-size: 1rem; color: var(--acc); }
+.letter:hover b { text-decoration: underline; }
+.letter span { display: block; margin-top: .6rem; }
+.letter span::after { content: "▍"; color: var(--acc); }
+.ink { position: absolute; inset: 0; z-index: 9; background: var(--acc); clip-path: circle(150% at 50% 50%); animation: ink 1.1s .15s cubic-bezier(.7, 0, .2, 1) forwards; pointer-events: none; }
+@keyframes ink { to { clip-path: circle(0% at 50% 50%); visibility: hidden; } }
+@keyframes bk { 0%, 100% { transform: rotateY(-28deg); } 50% { transform: rotateY(18deg); } }
 
-/* Topo */
-.topo { background: var(--menta); }
-.topo nav { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .25rem clamp(1rem, 3vw, 2.25rem); padding-block: 1rem; }
-.topo nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--tinta); text-decoration: none; font-weight: 600; font-size: 1.0625rem; }
-.topo nav a:hover { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 2px; }
+/* ---------- Sobre com faixa de bolhas (36129) ---------- */
+.sobre { background: var(--nevoa); }
+.band { position: relative; height: clamp(12rem, 26vw, 20rem); overflow: hidden; background: #0a302c; }
+.band canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.brand { position: absolute; left: var(--lado); top: 50%; transform: translateY(-50%); color: #fff; font: 900 clamp(1.9rem, 5vw, 4rem)/.95 var(--titulo); letter-spacing: -.02em; }
+.pausa { position: absolute; right: .75rem; bottom: .75rem; min-height: 2.75rem; padding: .3rem 1rem; border: 0; border-radius: 99px; background: #0a302c; color: #fff; font: 600 1rem var(--titulo); cursor: pointer; }
+.pausa:focus-visible { outline-color: #fff; }
+.info { max-width: 80rem; margin: auto; padding: 1.5rem var(--lado) clamp(4rem, 8vw, 6.5rem); }
+.meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1.5rem; padding: .8rem 0; border-bottom: 1px solid #0f3b3730; color: var(--acc); font-weight: 700; font-size: 1rem; }
+.sobre .grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2.5rem 4rem; align-items: start; margin-top: clamp(2rem, 4vw, 3.5rem); }
+.sobre .grid p { margin-top: 1.25rem; max-width: 34rem; font-size: 1.1875rem; color: var(--mut); }
+.stats { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.75rem; border-top: 2px solid var(--ink); }
+.st { padding: 1.2rem 0; border-bottom: 1px solid #0f3b3730; }
+.st b { display: block; font: 800 clamp(1.4rem, 2.3vw, 1.875rem)/1.05 var(--titulo); color: var(--acc); }
+.st span { display: block; margin-top: .4rem; font-size: 1rem; line-height: 1.4; color: var(--mut); }
 
-.hero { background: var(--menta); overflow: hidden; }
-.hero .miolo { display: grid; grid-template-columns: 1.05fr 1fr; gap: 2rem 3rem; align-items: center; padding-bottom: clamp(3rem, 6vw, 5rem); }
-.hero h1 { font-size: clamp(3.4rem, 9.2vw, 7.25rem); font-weight: 800; letter-spacing: -.04em; line-height: .88; }
-.hero h1 span { display: block; }
-.hero h1 .pessoa { margin-top: 1.1rem; font-size: clamp(1.6rem, 3.2vw, 2.375rem); font-weight: 600; letter-spacing: -.015em; line-height: 1.1; }
-.hero p { max-width: 29rem; margin-block: 1.75rem 2rem; font-size: clamp(1.2rem, 1.8vw, 1.375rem); line-height: 1.5; }
+/* ---------- Cards de destino com tilt (7732) ---------- */
+.servicos { padding: clamp(4rem, 8vw, 6.5rem) var(--lado); }
+.servicos > div, .servicos ul { max-width: 71rem; margin-inline: auto; }
+.servicos p.aviso { margin-top: 1rem; max-width: 38rem; color: var(--mut); }
+.servicos ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; margin-top: 2.75rem; }
+.card { --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%; position: relative; height: 25rem; border-radius: 1.25rem; overflow: hidden; color: #fff; transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2, .9, .3, 1), box-shadow .4s; box-shadow: 0 20px 40px -22px #0f3b3799; }
+.card.live { transition: transform .08s linear, box-shadow .4s; }
+.card:hover { box-shadow: 0 36px 50px -24px #0f3b37bb; }
+.card > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.shade { position: absolute; inset: 0; background: linear-gradient(transparent 38%, var(--tint) 60%); }
+.glare { position: absolute; inset: 0; background: radial-gradient(circle at var(--gx) var(--gy), #ffffff40, transparent 50%); opacity: 0; transition: opacity .3s; mix-blend-mode: overlay; }
+.card:hover .glare { opacity: 1; }
+.body { position: absolute; inset: auto 1.25rem 1.25rem; transform: translateZ(30px); }
+.body h3 { font: 700 1.625rem/1.1 var(--titulo); }
+.body p { margin: .4rem 0 1rem; font-size: 1.0625rem; line-height: 1.4; }
+.go { display: flex; justify-content: space-between; align-items: center; min-height: 3rem; padding: .5rem 1rem; border-radius: .8rem; background: #ffffff26; color: #fff; font: 600 1.0625rem/1.2 var(--titulo); text-decoration: none; transition: background-color .2s; }
+.go:hover { background: #ffffff40; }
+.go span { transition: transform .25s; }
+.go:hover span { transform: translateX(4px); }
+.go:focus-visible { outline-color: #fff; outline-offset: 2px; }
 
-/* Mapa dos pés */
-.mapa { position: relative; width: min(100%, 32rem); margin-inline: auto; }
-.mapa svg { width: 100%; height: auto; }
-.mapa .regiao { fill: var(--agua); transition: fill .15s; }
-.mapa a { position: absolute; display: inline-flex; align-items: center; min-height: 2.75rem; padding: .3rem 1rem; border-radius: 99px; background: var(--tinta); color: var(--branco); font: 600 1rem/1.15 var(--titulo); text-decoration: none; }
-.mapa a:hover { background: var(--verde); }
-.mapa a:focus-visible { border-radius: 99px; }
-.mapa a[href="#unhas"] { left: 0; top: 1%; }
-.mapa a[href="#calos"] { right: 0; top: 34%; }
-.mapa a[href="#hidratacao"] { left: 0; top: 57%; }
-.mapa a[href="#calcanhares"] { right: 0; top: 83%; }
-.mapa:has(a[href="#unhas"]:is(:hover, :focus-visible)) .r-unhas,
-.mapa:has(a[href="#calos"]:is(:hover, :focus-visible)) .r-calos,
-.mapa:has(a[href="#hidratacao"]:is(:hover, :focus-visible)) .r-pele,
-.mapa:has(a[href="#calcanhares"]:is(:hover, :focus-visible)) .r-calcanhar { fill: var(--verde); }
+/* ---------- Agenda do dia (47855) ---------- */
+.agenda { display: grid; grid-template-columns: minmax(0, 27rem) minmax(0, 28rem); justify-content: center; align-items: center; gap: 3rem clamp(2.5rem, 7vw, 6rem); padding: clamp(4rem, 8vw, 6.5rem) var(--lado); background: var(--menta); }
+.agenda .dados p, .agenda address { margin-top: 1.1rem; font-style: normal; font-size: 1.1875rem; }
+.agenda .dados a:not(.zap) { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--acc2); font-weight: 700; text-underline-offset: .25em; }
+.quadro { padding: 1.25rem; border-radius: 1.5rem; background: #fff; box-shadow: 0 18px 44px -16px #0f3b3755; }
+.hd { display: flex; align-items: center; gap: .8rem; }
+.ico { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border: 1px solid #cfe3dc; border-radius: .8rem; }
+.hd h3 { font: 700 1.25rem/1.2 var(--titulo); }
+.hd p { font-size: 1rem; color: var(--mut); }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: .25rem; margin: 1.1rem 0 .9rem; }
+.d { display: grid; justify-items: center; gap: .15rem; padding: .5rem 0 .45rem; border: 0; border-radius: .8rem; background: none; color: var(--ink); font: inherit; line-height: 1.2; cursor: pointer; transition: background-color .2s; }
+.d:hover { background: var(--nevoa); }
+.d small { font-size: .875rem; }
+.d b { font: 700 1.1875rem/1.2 var(--titulo); }
+.d i { width: .4rem; height: .4rem; border-radius: 50%; background: #2fa58f; }
+.d.off { color: #5b6f6b; }
+.d.off b { font-weight: 500; text-decoration: line-through; }
+.d.off i { background: none; }
+.d.sel { background: var(--acc); color: #fff; }
+.d.sel i { background: #fff; }
+.d.off.sel { background: #5b6f6b; }
+.d.off.sel i { background: none; }
+.tl { display: grid; align-content: start; gap: .7rem; min-height: 13.5rem; padding: 1rem; border: 1px solid #dcebe6; border-radius: 1rem; background: #fbfdfc; }
+.ev { padding: .75rem .9rem; border-left: 4px solid var(--acc); border-radius: .8rem; background: var(--nevoa); animation: in .35s both; }
+.ev b { display: block; font: 700 1.125rem/1.3 var(--titulo); }
+.ev small { display: block; margin-top: .15rem; font-size: 1rem; line-height: 1.4; color: var(--mut); }
+.ev.fechada { border-color: #5b6f6b; background: #f1f3f2; }
+.tl .zap { margin: 0; }
+@keyframes in { from { opacity: 0; transform: translateY(6px); } }
 
-/* Serviços */
-.abertura { max-width: 42rem; }
-.abertura p { margin-top: 1.1rem; font-size: 1.1875rem; color: var(--tinta-suave); }
-.grupo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 1.5rem 3rem; padding-top: clamp(2.5rem, 5vw, 4rem); }
-.grupo-nome { display: flex; align-items: center; gap: 1rem; align-self: start; }
-.grupo-nome svg { width: 3.25rem; height: auto; flex: none; }
-.grupo-nome h3 { font-size: 1.625rem; font-weight: 700; }
-.servicos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.servicos li { padding: 1.5rem; border-radius: 1.25rem; background: var(--nevoa); scroll-margin-top: 2rem; }
-.servicos li:target, .grupo:target .servicos li { background: var(--menta); }
-.servicos h4 { font-size: 1.3125rem; font-weight: 600; margin-bottom: .45rem; }
-.servicos p { font-size: 1.0625rem; color: var(--tinta-suave); }
-.servicos li:target p, .grupo:target .servicos p { color: var(--tinta); }
-.servicos .largo { grid-column: 1 / -1; }
-.aviso { margin-top: 2.5rem; max-width: 44rem; font-size: 1.0625rem; color: var(--tinta-suave); }
+.rodape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 2rem; padding: 1.75rem var(--lado); background: var(--ink); color: var(--menta); font-size: 1rem; }
 
-/* Passos */
-.passos { background: var(--nevoa); }
-.passos ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 3rem; counter-reset: passo; }
-.passos li { counter-increment: passo; }
-.passos li::before { content: counter(passo); display: block; font: 800 4.5rem/1 var(--titulo); color: var(--verde); margin-bottom: .75rem; }
-.passos li:nth-child(2) { margin-top: 2.5rem; }
-.passos li:nth-child(3) { margin-top: 5rem; }
-.passos h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: .5rem; }
-
-/* Diferenciais */
-.diferenciais .miolo { display: grid; grid-template-columns: 1fr 1.35fr; gap: 2.5rem 4rem; }
-.diferenciais li + li { margin-top: 2rem; padding-top: 2rem; border-top: 2px solid var(--menta); }
-.diferenciais h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: .4rem; }
-.diferenciais li p { color: var(--tinta-suave); }
-
-/* Endereço e horários */
-.local { background: var(--menta); }
-.local dl { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem clamp(1.5rem, 4vw, 3.5rem); margin: 2.75rem 0 0; }
-.local dt { font: 700 1.5rem/1.1 var(--titulo); margin-bottom: .6rem; }
-.local dd { margin: 0; }
-.local address { font-style: normal; }
-.local dd p + p { margin-top: .35rem; }
-.local dd a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; text-underline-offset: .25em; color: var(--verde-escuro); }
-
-/* Perguntas */
-.perguntas { background: var(--nevoa); }
-.perguntas .miolo { max-width: 56rem; }
-.lista { margin-top: 2.5rem; }
-details { border-bottom: 2px solid var(--menta); }
-summary { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding-block: 1.25rem; cursor: pointer; font: 600 1.25rem/1.3 var(--titulo); list-style: none; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: ""; flex: none; width: .7rem; height: .7rem; margin-right: .4rem; border: solid var(--verde); border-width: 0 3px 3px 0; transform: translateY(-.2rem) rotate(45deg); transition: transform .2s; }
-details[open] summary::after { transform: translateY(.15rem) rotate(225deg); }
-summary:hover { color: var(--verde); }
-details p { padding: 0 3rem 1.5rem 0; max-width: 44rem; }
-
-/* Chamada final e rodapé */
-.final { background: var(--tinta); color: var(--branco); }
-.final .miolo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2rem 4rem; }
-.final h2 { max-width: 14em; }
-.final p { margin-top: 1rem; max-width: 34rem; color: var(--menta); }
-.final p a { color: inherit; font-weight: 700; white-space: nowrap; }
-.final .botao { background: var(--menta); color: var(--tinta); }
-.final .botao:hover { background: var(--branco); }
-.final :focus-visible { outline-color: var(--branco); }
-.rodape .miolo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
-.rodape .credito { font-size: .9375rem; }
-.rodape { padding-block: 2rem; background: var(--tinta); color: var(--menta); border-top: 1px solid #2c5a54; font-size: 1rem; }
-
-.flutuante { display: none; }
-
-@media (max-width: 56rem) {
-  .hero .miolo { grid-template-columns: 1fr; padding-top: 1rem; }
-  .grupo, .diferenciais .miolo, .local dl { grid-template-columns: 1fr; }
+@media (max-width: 60rem) {
+  .servicos ul { grid-template-columns: 1fr 1fr; }
+  .books, .letter { display: none; }
+  .side { width: 17.5rem; }
+  .side .zap { padding-inline: 1.1rem; font-size: 1.0625rem; }
+  .fig { left: 68%; width: 44vw; }
 }
-@media (max-width: 44rem) {
-  .topo nav { justify-content: space-between; }
-  .servicos, .passos ol { grid-template-columns: 1fr; }
-  .passos li:nth-child(n) { margin-top: 0; display: grid; grid-template-columns: 3.5rem 1fr; }
-  .passos li::before { grid-row: span 2; font-size: 3.5rem; margin: 0; }
-  .hero .botao, .final .botao { width: 100%; }
-  .mapa a { font-size: .9375rem; padding-inline: .8rem; }
-  details p { padding-right: 0; }
-  .flutuante { position: fixed; z-index: 10; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 50%; background: var(--verde); color: var(--branco); border: 3px solid var(--branco); box-shadow: 0 4px 14px rgb(15 59 55 / .35); }
-  .flutuante.oculto { visibility: hidden; }
-  .flutuante:focus-visible { border-radius: 50%; }
-  .flutuante svg { width: 1.9rem; height: 1.9rem; }
-  .rodape { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+@media (max-width: 48rem) {
+  .nav { grid-template-columns: 1fr auto; padding-block: .4rem; }
+  .nav .local-txt, .nav .logo { display: none; }
+  .hero { display: flex; flex-direction: column; height: auto; }
+  .nm { position: relative; inset: auto; order: 0; padding-top: 1rem; font-size: 23vw; }
+  .l1 { transform: none; }
+  .l2 { transform: none; -webkit-text-stroke-width: 2px; }
+  .side { position: static; width: auto; padding: 1.25rem var(--lado) 0; }
+  .side .zap { width: 100%; max-width: 26rem; font-size: 1.125rem; }
+  .fig { position: static; width: min(20rem, 78%); margin: 1.75rem auto -4.5rem; transform: none; }
+  .sobre .grid, .agenda { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 36rem) {
+  .servicos ul { grid-template-columns: 1fr; gap: 1.25rem; }
+  .card { height: 21rem; }
+  .shade { background: linear-gradient(transparent 28%, var(--tint) 52%); }
+  .quadro { padding: 1rem .8rem; }
+  .pausa { right: auto; left: .4rem; bottom: .3rem; padding-inline: .85rem; }
+  .tl .zap { padding-inline: 1rem; }
+}
+@media (max-width: 23rem) { .nav .lk a:first-child { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; }
+  .ink { display: none; }
+  .book, .ev { animation: none; }
+  .card, .card.live, .go span { transition: none; }
 }
-@media print { .flutuante { display: none; } }
 </style>
 </head>
 <body>
@@ -242,175 +248,223 @@ details p { padding: 0 3rem 1.5rem 0; max-width: 44rem; }
 
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<header class="topo">
-  <nav class="miolo" aria-label="Seções da página">
-    <a href="#servicos">Serviços</a>
-    <a href="#local">Endereço</a>
-    <a href="#perguntas">Perguntas</a>
-  </nav>
+<!-- Favorito 46930: Hero editorial de autora (menu e topo) -->
+<header class="nav">
+  <span class="local-txt">Guarulhos - SP</span>
+  <nav class="lk" aria-label="Seções da página"><a href="#sobre">Sobre</a><span class="logo" aria-hidden="true">PODOLOGIA É ARTE</span><a href="#servicos">Serviços</a><a href="#agenda">Agenda</a></nav>
+  <a class="ct" data-whatsapp href="https://wa.me/5511967036564" aria-label="Agendar pelo WhatsApp">Agendar <i><svg aria-hidden="true"><use href="#zap"/></svg></i></a>
 </header>
 
 <main id="conteudo" tabindex="-1">
-
-  <section class="hero" aria-labelledby="nome">
-    <div class="miolo">
-      <div>
-        <h1 id="nome"><span>Podologia </span><span>é Arte </span><span class="pessoa">Juliana Podóloga</span></h1>
-        <p>Clínica especializada em tratamento podal, em Guarulhos&nbsp;-&nbsp;SP. Atendimento de terça a sábado, somente com hora marcada.</p>
-        <a class="botao" data-whatsapp href="https://wa.me/5511967036564"><svg aria-hidden="true"><use href="#zap"/></svg>Agendar pelo WhatsApp</a>
-      </div>
-
-      <div class="mapa">
-        <svg viewBox="0 0 520 500" role="img" aria-label="Ilustração de um par de pés: um visto de cima, com as unhas, e outro visto pela sola">
-          <g transform="translate(272 8) scale(-1 1)">
-            <use href="#pe"/>
-            <use href="#f-pele" class="regiao r-pele"/>
-            <use href="#f-unhas" class="regiao r-unhas"/>
-          </g>
-          <g transform="translate(248 8)">
-            <use href="#pe"/>
-            <use href="#f-calos" class="regiao r-calos"/>
-            <use href="#f-calcanhar" class="regiao r-calcanhar"/>
-          </g>
-        </svg>
-        <a href="#unhas">Unhas</a>
-        <a href="#calos">Calos</a>
-        <a href="#hidratacao">Hidratação</a>
-        <a href="#calcanhares">Calcanhares</a>
-      </div>
+  <section class="hero" id="hero" aria-labelledby="nm">
+    <h1 class="nm" id="nm" aria-label="Podologia é Arte — Juliana Podóloga"><span class="wrap2" aria-hidden="true"><span class="l1">PODOLOGIA</span><span class="l2">É ARTE</span><span class="fill"><span class="l1">PODOLOGIA</span><span class="l2">É ARTE</span></span></span></h1>
+    <div class="side">
+      <p class="quem">Juliana Podóloga</p>
+      <hr>
+      <p>Clínica especializada em tratamento podal, em <span class="junto">Guarulhos - SP</span>.</p>
+      <a class="zap" data-whatsapp href="https://wa.me/5511967036564"><svg aria-hidden="true"><use href="#zap"/></svg>Agendar pelo WhatsApp</a>
     </div>
+    <svg class="fig" viewBox="0 0 520 500" role="img" aria-label="Ilustração de um par de pés, um visto de cima e outro pela sola">
+      <g transform="translate(272 8) scale(-1 1)"><use href="#pe"/><use href="#f-unhas" fill="#7fd0bd"/></g>
+      <g transform="translate(248 8)"><use href="#pe"/><use href="#f-calos" fill="#7fd0bd"/><use href="#f-calcanhar" fill="#7fd0bd"/></g>
+    </svg>
+    <div class="books" aria-hidden="true"><div class="book" id="book"><div class="cov" id="cov">HORA<br>MARCADA</div></div></div>
+    <a class="letter" data-whatsapp href="https://wa.me/5511967036564" aria-label="Abrir o WhatsApp com a mensagem pronta"><b>Sua mensagem já vai pronta</b><span id="pre">Olá, Juliana! Vi seu site e quero agendar uma avaliação.</span></a>
+    <div class="ink"></div>
   </section>
 
-  <section class="secao" id="servicos" aria-labelledby="t-servicos">
-    <div class="miolo">
-      <div class="abertura">
-        <h2 id="t-servicos">Exemplos de cuidados da podologia</h2>
-        <p>Esta é uma lista geral, organizada por região do pé. Os serviços e valores são confirmados pelo WhatsApp.</p>
-      </div>
-
-      <div class="grupo">
-        <div class="grupo-nome">
-          <svg viewBox="20 20 220 470" aria-hidden="true"><use href="#pe"/><use href="#f-pele" fill="#7fd0bd"/><use href="#f-unhas" fill="#7fd0bd"/></svg>
-          <h3>Pé inteiro</h3>
+  <!-- Favorito 36129: Sobre com faixa de bolhas -->
+  <section class="sobre" id="sobre" aria-labelledby="t-sobre">
+    <div class="band"><canvas id="cv" aria-hidden="true"></canvas><div class="brand" aria-hidden="true">Podologia<br>é Arte.</div><button class="pausa" id="pausa" type="button" hidden>Pausar bolhas</button></div>
+    <div class="info">
+      <div class="meta"><span>Tratamento podal</span><span>Jardim Ponte Alta I</span><span>Guarulhos - SP</span></div>
+      <div class="grid">
+        <div>
+          <h2 id="t-sobre">Tratamento específico para cada pé</h2>
+          <p>A Podologia é Arte é uma clínica especializada em tratamento podal. Juliana é uma profissional com experiência em tratamento e soluções para os pés.</p>
         </div>
-        <ul class="servicos">
-          <li class="largo"><h4>Avaliação dos pés</h4><p>Observação da pele, das unhas e dos pontos de pressão, para entender do que cada pé precisa.</p></li>
-          <li class="largo" id="pe-diabetico"><h4>Cuidados preventivos com o pé diabético</h4><p>Atenção à pele e às unhas de quem tem diabetes. Complementa o acompanhamento médico e não o substitui.</p></li>
-          <li id="hidratacao"><h4>Hidratação</h4><p>Cuidado voltado para a pele ressecada dos pés.</p></li>
-          <li><h4>Reflexologia podal</h4><p>Toques e pressões em pontos dos pés, em geral associados a relaxamento.</p></li>
-        </ul>
-      </div>
-
-      <div class="grupo" id="unhas">
-        <div class="grupo-nome">
-          <svg viewBox="20 20 220 470" aria-hidden="true"><use href="#pe"/><use href="#f-unhas" fill="#0b6b5f"/></svg>
-          <h3>Unhas</h3>
+        <div class="stats">
+          <div class="st"><b>Especializada</b><span>em tratamento podal</span></div>
+          <div class="st"><b>Experiência</b><span>em tratamento e soluções para os pés</span></div>
+          <div class="st"><b>Cada pé</b><span>com um tratamento específico</span></div>
+          <div class="st"><b>Hora marcada</b><span>em todos os atendimentos</span></div>
         </div>
-        <ul class="servicos">
-          <li><h4>Unha encravada</h4><p>Cuidado com o canto da unha que incomoda, conforme cada caso.</p></li>
-          <li><h4>Corte técnico das unhas</h4><p>Corte que considera o formato de cada unha.</p></li>
-        </ul>
-      </div>
-
-      <div class="grupo">
-        <div class="grupo-nome">
-          <svg viewBox="20 20 220 470" aria-hidden="true"><use href="#pe"/><use href="#f-calos" fill="#0b6b5f"/><use href="#f-calcanhar" fill="#0b6b5f"/></svg>
-          <h3>Sola e calcanhar</h3>
-        </div>
-        <ul class="servicos">
-          <li id="calos"><h4>Calos e calosidades</h4><p>Cuidado com as áreas de pele espessa, comuns em pontos de atrito.</p></li>
-          <li id="calcanhares"><h4>Fissuras nos calcanhares</h4><p>Cuidado com a pele ressecada e com rachaduras.</p></li>
-        </ul>
-      </div>
-
-      <p class="aviso">Dor intensa, feridas ou sinais de infecção precisam de avaliação médica.</p>
-    </div>
-  </section>
-
-  <section class="secao passos" id="atendimento" aria-labelledby="t-passos">
-    <div class="miolo">
-      <h2 id="t-passos">Como agendar</h2>
-      <ol>
-        <li><h3>Você chama no WhatsApp</h3><p>Conte o que está sentindo e tire suas dúvidas sobre serviços e valores.</p></li>
-        <li><h3>Combina o dia e o horário</h3><p>O atendimento é de terça a sábado, somente com hora marcada.</p></li>
-        <li><h3>Vem até a clínica</h3><p>Ela fica no Jardim Ponte Alta I, em Guarulhos. <a href="#local">Ver endereço</a></p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="secao diferenciais" aria-labelledby="t-dif">
-    <div class="miolo">
-      <h2 id="t-dif">Tratamento específico para cada pé</h2>
-      <ul>
-        <li><h3>Clínica especializada</h3><p>A Podologia é Arte é especializada em tratamento podal.</p></li>
-        <li><h3>Profissional com experiência</h3><p>Juliana tem experiência em tratamentos e soluções para os pés.</p></li>
-        <li><h3>Hora marcada</h3><p>Todos os atendimentos são agendados antes pelo WhatsApp.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="secao local" id="local" aria-labelledby="t-local">
-    <div class="miolo">
-      <h2 id="t-local">Endereço e horários</h2>
-      <dl>
-        <div><dt>Onde fica</dt><dd><address>Av. José Rangel Filho, 884<br>Jardim Ponte Alta I, Guarulhos - SP<br>CEP 07179-350</address><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Jos%C3%A9%20Rangel%20Filho%2C%20884%20-%20Jardim%20Ponte%20Alta%20I%2C%20Guarulhos%20-%20SP%2C%2007179-350" target="_blank" rel="noopener">Como chegar</a></dd></div>
-        <div><dt>Quando atende</dt><dd><p>Terça a sábado, somente com hora marcada.</p><p>Domingo e segunda: fechada.</p></dd></div>
-        <div><dt>WhatsApp</dt><dd><a data-whatsapp data-numero href="https://wa.me/5511967036564">+55 11 96703-6564</a></dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="secao perguntas" id="perguntas" aria-labelledby="t-faq">
-    <div class="miolo">
-      <h2 id="t-faq">Perguntas frequentes</h2>
-      <div class="lista">
-        <details><summary>Preciso marcar horário?</summary><p>Sim. O atendimento é somente com hora marcada, de terça a sábado. Domingo e segunda a clínica fica fechada.</p></details>
-        <details><summary>Quais são os serviços e os valores?</summary><p>Os serviços e valores são confirmados pelo WhatsApp. <a data-whatsapp href="https://wa.me/5511967036564">Pergunte à Juliana</a>.</p></details>
-        <details><summary>O que faz uma podóloga?</summary><p>De modo geral, a podologia cuida dos pés: observa a pele e as unhas e lida com queixas como calos, unhas encravadas e ressecamento.</p></details>
-        <details><summary>Podologia dói?</summary><p>A sensibilidade varia de pessoa para pessoa e conforme o cuidado necessário. Se sentir qualquer desconforto, avise na hora.</p></details>
-        <details><summary>Tenho diabetes. O que devo fazer?</summary><p>Conte que tem diabetes já na primeira mensagem. No dia a dia, examine seus pés diariamente. Se notar ferida, mudança de cor, inchaço ou perda de sensibilidade, procure um serviço de saúde sem esperar pelo horário na podologia.</p></details>
-        <details><summary>A podologia substitui a consulta médica?</summary><p>Não. Ela complementa o acompanhamento médico. Sinais de infecção, dor intensa ou feridas que não cicatrizam precisam de avaliação médica.</p></details>
       </div>
     </div>
   </section>
 
-  <section class="secao final" id="agendar" aria-labelledby="t-final">
-    <div class="miolo">
-      <div>
-        <h2 id="t-final">Vamos cuidar dos seus pés?</h2>
-        <p>Toque no botão e a mensagem já abre pronta. É só enviar para combinar seu horário. Se preferir, anote o número: <a data-whatsapp data-numero href="https://wa.me/5511967036564">+55 11 96703-6564</a>.</p>
-      </div>
-      <a class="botao" data-whatsapp href="https://wa.me/5511967036564"><svg aria-hidden="true"><use href="#zap"/></svg>Agendar pelo WhatsApp</a>
+  <!-- Favorito 7732: Cards de destino com tilt -->
+  <section class="servicos" id="servicos" aria-labelledby="t-serv">
+    <div>
+      <h2 id="t-serv">Exemplos de cuidados da podologia</h2>
+      <p class="aviso">Esta é uma lista geral. Os serviços e valores são confirmados pelo WhatsApp.</p>
     </div>
+    <ul>
+        <li><article class="card" style="--tint:#084f47">
+          <svg viewBox="0 0 250 350" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><rect width="250" height="350" fill="#cdeee2"/><g transform="translate(128 14) scale(-.5 .5)"><use href="#pe"/><use href="#f-pele" fill="#7fd0bd"/><use href="#f-unhas" fill="#7fd0bd"/></g><g transform="translate(122 14) scale(.5)"><use href="#pe"/><use href="#f-calos" fill="#7fd0bd"/><use href="#f-calcanhar" fill="#7fd0bd"/></g></svg>
+          <div class="shade"></div><div class="glare"></div>
+          <div class="body"><h3>Avaliação dos pés</h3><p>Observação da pele, das unhas e dos pontos de pressão.</p><a class="go" data-whatsapp href="https://wa.me/5511967036564" aria-label="Perguntar no WhatsApp sobre Avaliação dos pés">Perguntar no WhatsApp <span aria-hidden="true">→</span></a></div>
+        </article></li>
+        <li><article class="card" style="--tint:#0b5a66">
+          <svg viewBox="0 0 250 350" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><rect width="250" height="350" fill="#d3eef2"/><g transform="translate(-4 -14) scale(.98)"><use href="#pe"/><use href="#f-unhas" fill="#3fa7b5"/></g></svg>
+          <div class="shade"></div><div class="glare"></div>
+          <div class="body"><h3>Unhas</h3><p>Unha encravada e corte técnico.</p><a class="go" data-whatsapp href="https://wa.me/5511967036564" aria-label="Perguntar no WhatsApp sobre Unhas">Perguntar no WhatsApp <span aria-hidden="true">→</span></a></div>
+        </article></li>
+        <li><article class="card" style="--tint:#1d5a3a">
+          <svg viewBox="0 0 250 350" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><rect width="250" height="350" fill="#dcf1dc"/><g transform="translate(38 -20) scale(.7)"><use href="#pe"/><use href="#f-calos" fill="#74bd86"/></g></svg>
+          <div class="shade"></div><div class="glare"></div>
+          <div class="body"><h3>Calos e calosidades</h3><p>Áreas de pele espessa, comuns em pontos de atrito.</p><a class="go" data-whatsapp href="https://wa.me/5511967036564" aria-label="Perguntar no WhatsApp sobre Calos e calosidades">Perguntar no WhatsApp <span aria-hidden="true">→</span></a></div>
+        </article></li>
+        <li><article class="card" style="--tint:#0b6b5f">
+          <svg viewBox="0 0 250 350" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><rect width="250" height="350" fill="#e2f6ef"/><g transform="translate(8 -308) scale(.95)"><use href="#pe"/><use href="#f-calcanhar" fill="#7fd0bd"/></g></svg>
+          <div class="shade"></div><div class="glare"></div>
+          <div class="body"><h3>Calcanhares</h3><p>Fissuras e hidratação da pele ressecada.</p><a class="go" data-whatsapp href="https://wa.me/5511967036564" aria-label="Perguntar no WhatsApp sobre Calcanhares">Perguntar no WhatsApp <span aria-hidden="true">→</span></a></div>
+        </article></li>
+        <li><article class="card" style="--tint:#17475c">
+          <svg viewBox="0 0 250 350" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><rect width="250" height="350" fill="#d6e9f2"/><g transform="translate(52 -4) scale(.58)"><use href="#pe"/><use href="#f-pele" fill="#7db5cc"/><use href="#f-unhas" fill="#7db5cc"/></g></svg>
+          <div class="shade"></div><div class="glare"></div>
+          <div class="body"><h3>Pé diabético</h3><p>Cuidados preventivos, junto com o acompanhamento médico.</p><a class="go" data-whatsapp href="https://wa.me/5511967036564" aria-label="Perguntar no WhatsApp sobre Pé diabético">Perguntar no WhatsApp <span aria-hidden="true">→</span></a></div>
+        </article></li>
+        <li><article class="card" style="--tint:#0f3b37">
+          <svg viewBox="0 0 250 350" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><rect width="250" height="350" fill="#c4e8dc"/><g transform="translate(52 -4) scale(.58)"><use href="#pe"/><circle cx="84" cy="190" r="17" fill="#4fb39e"/><circle cx="130" cy="180" r="13" fill="#4fb39e"/><circle cx="168" cy="206" r="13" fill="#4fb39e"/><circle cx="112" cy="262" r="15" fill="#4fb39e"/><circle cx="150" cy="290" r="12" fill="#4fb39e"/><circle cx="124" cy="350" r="13" fill="#4fb39e"/><circle cx="122" cy="415" r="20" fill="#4fb39e"/></g></svg>
+          <div class="shade"></div><div class="glare"></div>
+          <div class="body"><h3>Reflexologia podal</h3><p>Toques e pressões em pontos dos pés.</p><a class="go" data-whatsapp href="https://wa.me/5511967036564" aria-label="Perguntar no WhatsApp sobre Reflexologia podal">Perguntar no WhatsApp <span aria-hidden="true">→</span></a></div>
+        </article></li>
+    </ul>
   </section>
 
+  <!-- Favorito 47855: Agenda do dia -->
+  <section class="agenda" id="agenda" aria-labelledby="t-agenda">
+    <div class="dados">
+      <h2 id="t-agenda">Terça a sábado, com hora marcada</h2>
+      <p>O atendimento é somente com hora marcada. Domingo e segunda a clínica fica fechada.</p>
+      <address>Av. José Rangel Filho, 884<br>Jardim Ponte Alta I, Guarulhos - SP<br>CEP 07179-350</address>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Jos%C3%A9%20Rangel%20Filho%2C%20884%20-%20Jardim%20Ponte%20Alta%20I%2C%20Guarulhos%20-%20SP%2C%2007179-350" target="_blank" rel="noopener">Como chegar</a>
+      <p>WhatsApp: <a data-numero data-whatsapp href="https://wa.me/5511967036564">+55 11 96703-6564</a></p>
+      <noscript><a class="zap" href="https://wa.me/5511967036564">Agendar pelo WhatsApp</a></noscript>
+    </div>
+    <div class="quadro" id="quadro" hidden>
+      <div class="hd">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div>
+        <div><h3>Agenda</h3><p>Escolha um dia para pedir seu horário</p></div>
+      </div>
+      <div class="week" id="week" role="group" aria-label="Próximos sete dias"></div>
+      <div class="tl" id="tl" aria-live="polite"></div>
+    </div>
+  </section>
 </main>
 
-<footer class="rodape">
-  <div class="miolo"><p>© <span id="ano">2026</span> Podologia é Arte — Juliana Podóloga</p><p class="credito">Site criado por RECRIA</p></div>
-</footer>
-
-<a class="flutuante" data-whatsapp href="https://wa.me/5511967036564" aria-label="Agendar pelo WhatsApp"><svg aria-hidden="true"><use href="#zap"/></svg></a>
+<footer class="rodape"><span>© <span id="ano">2026</span> Podologia é Arte — Juliana Podóloga</span><span>Site criado por RECRIA</span></footer>
 
 <script>
-// Monta o link de todos os botões a partir de WHATSAPP_NUMERO (no topo do arquivo).
-const linkWhatsapp = "https://wa.me/" + WHATSAPP_NUMERO.replace(/\D/g, "") + "?text=" + encodeURIComponent(WHATSAPP_MENSAGEM);
-document.querySelectorAll("[data-whatsapp]").forEach((botao) => {
-  botao.href = linkWhatsapp;
-  botao.target = "_blank";
-  botao.rel = "noopener";
+// Todos os links de WhatsApp usam WHATSAPP_NUMERO e WHATSAPP_MENSAGEM (no topo do arquivo).
+const linkWhatsapp = (extra = "") => "https://wa.me/" + WHATSAPP_NUMERO.replace(/\D/g, "") + "?text=" + encodeURIComponent(WHATSAPP_MENSAGEM + extra);
+document.querySelectorAll("[data-whatsapp]").forEach((a) => { a.href = linkWhatsapp(); a.target = "_blank"; a.rel = "noopener"; });
+document.querySelectorAll("[data-numero]").forEach((a) => {
+  a.textContent = WHATSAPP_NUMERO.replace(/^(\d{2})(\d{2})(\d{4,5})(\d{4})$/, "+$1 $2 $3-$4");
 });
-// Mostra o número formatado: +55 11 96703-6564
-document.querySelectorAll("[data-numero]").forEach((texto) => {
-  texto.textContent = WHATSAPP_NUMERO.replace(/^(\d{2})(\d{2})(\d{4,5})(\d{4})$/, "+$1 $2 $3-$4");
-});
-// No celular, o botão flutuante aparece quando o botão do início sai da tela.
-const flutuante = document.querySelector(".flutuante");
-if ("IntersectionObserver" in window) {
-  new IntersectionObserver(([item]) => flutuante.classList.toggle("oculto", item.isIntersecting))
-    .observe(document.querySelector(".hero .botao"));
-}
 document.getElementById("ano").textContent = new Date().getFullYear();
+const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Hero editorial de autora (46930) */
+{
+  const hero = document.getElementById("hero"), nm = hero.querySelector(".wrap2");
+  hero.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const r = nm.getBoundingClientRect();
+    nm.style.setProperty("--x", e.clientX - r.left + "px"); nm.style.setProperty("--y", e.clientY - r.top + "px");
+  });
+  hero.addEventListener("pointerleave", () => nm.style.setProperty("--x", "-300px"));
+  const capas = [["HORA<br>MARCADA", "#fff", "#0b6b5f"], ["TERÇA A<br>SÁBADO", "#eff9f5", "#2fa58f"], ["CADA PÉ,<br>UM CUIDADO", "#e3f3f6", "#0b5a66"]];
+  let i = 0; const cov = document.getElementById("cov");
+  document.getElementById("book").addEventListener("animationiteration", () => {
+    i = (i + 1) % capas.length; const [t, fundo, forma] = capas[i];
+    cov.innerHTML = t; cov.style.setProperty("--bc", fundo); cov.style.setProperty("--sc", forma);
+  });
+  const pre = document.getElementById("pre");
+  pre.textContent = WHATSAPP_MENSAGEM;
+  if (!semMovimento) {
+    let n = 0; pre.textContent = "";
+    const escrever = () => { pre.textContent = WHATSAPP_MENSAGEM.slice(0, ++n); if (n < WHATSAPP_MENSAGEM.length) setTimeout(escrever, 45); };
+    setTimeout(escrever, 1300);
+  }
+}
+
+/* Sobre com faixa de bolhas (36129) */
+{
+  const cv = document.getElementById("cv"), ctx = cv.getContext("2d"), pausa = document.getElementById("pausa");
+  const cores = ["#0b6b5f", "#12897a", "#7fd0bd", "#cdeee2", "#2fa58f", "#1b7f94"];
+  const sola = new Path2D("M50 205C44 150 88 140 128 146C180 152 212 186 206 232C200 274 158 282 154 330C152 360 172 388 170 422C168 456 148 474 122 474C94 474 74 454 74 420C76 372 96 340 86 300C78 266 54 246 50 205Z");
+  const dedos = [[72, 92, 27, 36], [118, 80, 16, 24], [153, 92, 14, 21], [183, 113, 13, 19], [208, 142, 12, 17]];
+  let W = 0, H = 0, bolhas = [], visivel = false, parado = semMovimento, quadro = 0;
+  const pe = (x, espelho) => {
+    const k = H * .84 / 440;
+    ctx.save(); ctx.translate(x, H * .08 - 40 * k); ctx.scale(espelho ? -k : k, k); 
+    ctx.fill(sola); dedos.forEach(([dx, dy, rx, ry]) => { ctx.beginPath(); ctx.ellipse(dx, dy, rx, ry, 0, 0, 7); ctx.fill(); });
+    ctx.restore();
+  };
+  function desenhar(t) {
+    ctx.globalCompositeOperation = "source-over"; ctx.clearRect(0, 0, W, H);
+    for (const b of bolhas) {
+      if (!parado) { b.a += (Math.random() - .5) * .08; b.x += Math.cos(b.a) * b.s; b.y += Math.sin(b.a) * b.s - .12; }
+      if (b.x < -20) b.x = W + 20; if (b.x > W + 20) b.x = -20; if (b.y < -20) b.y = H + 20; if (b.y > H + 20) b.y = -20;
+      const r = b.r * (1 + .12 * Math.sin(t / 700 + b.f));
+      ctx.fillStyle = cores[b.c]; ctx.globalAlpha = .95; ctx.beginPath(); ctx.arc(b.x, b.y, r, 0, 7); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.globalAlpha = .3; ctx.beginPath(); ctx.arc(b.x - r * .3, b.y - r * .3, r * .35, 0, 7); ctx.fill();
+    }
+    // Marca no meio das bolhas: um par de pegadas. À esquerda as bolhas somem para o nome ficar legível.
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = "destination-out";     const g = ctx.createLinearGradient(W * .3, 0, W * .56, 0); g.addColorStop(0, "#000"); g.addColorStop(1, "#0000");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "source-over"; ctx.fillStyle = "#fff";
+    pe(W * .74 + H * .02, true); pe(W * .74 - H * .02, false);
+  }
+  const ciclo = (t) => { quadro = 0; desenhar(t); if (visivel && !parado) quadro = requestAnimationFrame(ciclo); };
+  const seguir = () => { if (!quadro) quadro = requestAnimationFrame(ciclo); };
+  new ResizeObserver(() => {
+    const dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    bolhas = Array.from({ length: Math.min(1500, Math.round(W * H / 150)) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 4 + Math.random() ** 2 * 18, a: Math.random() * 6.28, s: .15 + Math.random() * .5, c: Math.random() * 6 | 0, f: Math.random() * 6.28 }));
+    seguir();
+  }).observe(cv);
+  new IntersectionObserver(([e]) => { visivel = e.isIntersecting; if (visivel) seguir(); }).observe(cv);
+  pausa.hidden = semMovimento;
+  pausa.addEventListener("click", () => { parado = !parado; pausa.textContent = parado ? "Mover bolhas" : "Pausar bolhas"; seguir(); });
+}
+
+/* Cards de destino com tilt (7732) */
+if (!semMovimento) document.querySelectorAll(".card").forEach((card) => {
+  card.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    card.classList.add("live");
+    card.style.setProperty("--ry", (x - .5) * 14 + "deg"); card.style.setProperty("--rx", (.5 - y) * 14 + "deg");
+    card.style.setProperty("--gx", x * 100 + "%"); card.style.setProperty("--gy", y * 100 + "%");
+  });
+  card.addEventListener("pointerleave", () => { card.classList.remove("live"); card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg"); });
+});
+
+/* Agenda do dia (47855): mostra os próximos sete dias, sem horário de relógio */
+{
+  const curto = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+  const longo = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
+  const meses = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  const hoje = new Date();
+  const dias = Array.from({ length: 7 }, (_, i) => new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + i));
+  const aberto = (d) => d.getDay() >= 2; // terça (2) a sábado (6)
+  const week = document.getElementById("week"), tl = document.getElementById("tl");
+  week.innerHTML = dias.map((d, i) => `<button type="button" class="d${aberto(d) ? "" : " off"}" data-i="${i}" aria-label="${longo[d.getDay()]}, ${d.getDate()} de ${meses[d.getMonth()]}${aberto(d) ? "" : ", fechada"}"><small>${curto[d.getDay()]}</small><b>${d.getDate()}</b><i></i></button>`).join("");
+  function mostrar(i) {
+    const d = dias[i], nome = longo[d.getDay()], data = `${d.getDate()} de ${meses[d.getMonth()]}`;
+    week.querySelectorAll(".d").forEach((b, n) => { b.classList.toggle("sel", n === i); b.setAttribute("aria-pressed", n === i); });
+    tl.innerHTML = aberto(d)
+      ? `<div class="ev"><b>${nome[0].toUpperCase() + nome.slice(1)}, ${data}</b><small>Somente com hora marcada. A disponibilidade é confirmada pelo WhatsApp.</small></div>
+         <a class="zap" target="_blank" rel="noopener" href="${linkWhatsapp(` Prefiro ${nome}, ${data}.`)}"><svg aria-hidden="true"><use href="#zap"/></svg>Pedir horário neste dia</a>`
+      : `<div class="ev fechada"><b>${nome[0].toUpperCase() + nome.slice(1)}, ${data}</b><small>Fechada. O atendimento é de terça a sábado, com hora marcada.</small></div>`;
+  }
+  week.addEventListener("click", (e) => { const b = e.target.closest(".d"); if (b) mostrar(+b.dataset.i); });
+  mostrar(dias.findIndex(aberto));
+  document.getElementById("quadro").hidden = false;
+}
 </script>
 </body>
 </html>

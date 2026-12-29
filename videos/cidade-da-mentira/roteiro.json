@@ -252,13 +252,13 @@
    "quem": "P",
    "texto": "Eu vi a *luz.",
    "emocao": "exhausted, moved, relieved",
-   "pausa": 0.6
+   "pausa": 2.0
   },
   {
    "quem": "N",
    "texto": "Nessa cidade, toda mentira acende uma luz. Mas só a *saudade... mostra o caminho de *casa.",
    "emocao": "warm, wise, emotional, slow final line",
-   "pausa": 2.2
+   "pausa": 0.2
   }
  ]
 }

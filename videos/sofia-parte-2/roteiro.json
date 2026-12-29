@@ -1,0 +1,137 @@
+{
+ "titulo": "A Cidade Onde Todo Mundo Tinha Um Sonho",
+ "parte": 2,
+ "final": [
+  "QUEM PRENDEU",
+  "A MÃE DELA?",
+  "PARTE 3"
+ ],
+ "velocidade": {
+  "N": 1.08,
+  "P": 1.0,
+  "S": 1.0,
+  "M": 1.0
+ },
+ "falas": [
+  {
+   "quem": "N",
+   "texto": "Esse homem inventou *todos os balões da cidade... e *abandonou a própria filha.",
+   "emocao": "dramatic, intense, shocking revelation",
+   "pausa": 0.3
+  },
+  {
+   "quem": "S",
+   "texto": "Por que você me *deixou?",
+   "emocao": "sad, hurt, about to cry",
+   "pausa": 0.35
+  },
+  {
+   "quem": "N",
+   "texto": "Ele respirou fundo... e contou o *segredo que guardou por dez anos.",
+   "emocao": "slow, suspenseful, low voice",
+   "pausa": 0.35
+  },
+  {
+   "quem": "N",
+   "texto": "Na noite em que Sofia nasceu, o balão dela veio *murcho. *Vazio. Sem nenhum *sonho dentro.",
+   "emocao": "sad, slow, serious",
+   "pausa": 0.2
+  },
+  {
+   "quem": "N",
+   "texto": "E, nessa cidade, criança sem balão... *desaparecia ao amanhecer.",
+   "emocao": "dark, mysterious, almost whispering",
+   "pausa": 0.4
+  },
+  {
+   "quem": "P",
+   "texto": "Só havia um jeito de te *salvar.",
+   "emocao": "emotional, gentle, voice trembling",
+   "pausa": 0.3
+  },
+  {
+   "quem": "N",
+   "texto": "Ele precisava encher o balão com o *maior sonho dele. E sabe qual era? *Ser *pai.",
+   "emocao": "warm, emotional, tender",
+   "pausa": 0.35
+  },
+  {
+   "quem": "N",
+   "texto": "Ele soprou *tudo o que tinha. E o balão ficou tão cheio de *amor... que ninguém conseguia *enxergar.",
+   "emocao": "awed, magical, stretching the key words",
+   "pausa": 0.35
+  },
+  {
+   "quem": "N",
+   "texto": "Só que havia um *preço. Quem entrega o próprio sonho... é *esquecido para sempre.",
+   "emocao": "grave, serious, suspenseful",
+   "pausa": 0.35
+  },
+  {
+   "quem": "N",
+   "texto": "No dia seguinte, *ninguém mais lembrava dele. Nem os *vizinhos. Nem a própria *casa.",
+   "emocao": "sad, lonely, slow",
+   "pausa": 0.3
+  },
+  {
+   "quem": "N",
+   "texto": "Mas ele *nunca foi embora. Em todo aniversário, ele estava lá... *escondido na multidão.",
+   "emocao": "hopeful surprise, warm",
+   "pausa": 0.3
+  },
+  {
+   "quem": "P",
+   "texto": "Fui eu que amarrei esse *barbante na sua mão. *Todos os anos.",
+   "emocao": "tender, emotional, moved to tears",
+   "pausa": 0.4
+  },
+  {
+   "quem": "N",
+   "texto": "Sofia não disse *nada. Ela só encostou a luz do barbante no balão *velho dele...",
+   "emocao": "quiet, delicate, building anticipation",
+   "pausa": 0.3
+  },
+  {
+   "quem": "N",
+   "texto": "E, de repente, a cidade inteira *lembrou!",
+   "emocao": "excited, joyful, bright, loud",
+   "pausa": 0.5
+  },
+  {
+   "quem": "S",
+   "texto": "*Papai!",
+   "emocao": "joyful, shouting with happiness",
+   "pausa": 1.2
+  },
+  {
+   "quem": "N",
+   "texto": "Parecia o final *feliz. Até Sofia olhar *dentro do balão antigo.",
+   "emocao": "happy at first, then suddenly suspicious",
+   "pausa": 0.35
+  },
+  {
+   "quem": "N",
+   "texto": "Tinha *alguém lá dentro. Uma *mulher... com os olhos *iguais aos dela.",
+   "emocao": "whispering, scared, mysterious",
+   "pausa": 0.35
+  },
+  {
+   "quem": "N",
+   "texto": "Foi aí que ela *entendeu. Quando ele disse: você finalmente conseguiu *encontrá-la... ele não estava falando com *Sofia.",
+   "emocao": "tense, realization, building up",
+   "pausa": 0.4
+  },
+  {
+   "quem": "N",
+   "texto": "Ele estava falando com o *balão.",
+   "emocao": "shocked, slow, dramatic",
+   "pausa": 0.6
+  },
+  {
+   "quem": "M",
+   "texto": "Filha... me *tira daqui!",
+   "emocao": "desperate, frightened, pleading",
+   "pausa": 0.7
+  }
+ ]
+}

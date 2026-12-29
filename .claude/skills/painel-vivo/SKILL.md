@@ -1,6 +1,6 @@
 ---
 name: painel-vivo
-description: Estilo padrão de vídeo do usuário. Use sempre que ele pedir um vídeo, reel, TikTok ou short, a não ser que peça outro estilo, e quando disser "Painel Vivo".
+description: Vídeos explicativos com telas de aplicativo animadas em código. Use quando o usuário pedir "Painel Vivo" ou esse estilo.
 ---
 
 # Painel Vivo

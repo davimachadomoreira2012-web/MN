@@ -1,0 +1,14 @@
+{
+  "modelo": "openbmb/VoxCPM2",
+  "revisao_modelo": "7936080b41163874f38610f46f438e2c0757f9fd",
+  "licenca_modelo": "Apache-2.0",
+  "origem": "Vozes sintéticas originais, criadas só por descrição em texto. Nenhum áudio de pessoa real ou de outra voz foi usado.",
+  "parametros": {"cfg_value": 2.0, "inference_timesteps": 10},
+  "texto_referencia": "Nessa cidade, era proibido contar segredos! Quem contava… sumia. Mas, numa noite, eu ouvi uma batida na porta. Cheguei bem pertinho, abri devagar… e quem estava lá era EU!",
+  "vozes": {
+    "N": {"nome": "Narrador (voz 4, jovem)", "referencia": "referencias/narrador.wav", "descricao": "Homem jovem, voz grave, contador de histórias animado", "semente": 1, "tom_hz": 216, "legenda": "#ffe14d"},
+    "P": {"nome": "Pai / senhor", "referencia": "referencias/pai.wav", "descricao": "A middle-aged man, deep low voice, slow mysterious storyteller", "semente": 3, "tom_hz": 190, "legenda": "#8fe0ff"},
+    "S": {"nome": "Sofia / menina", "referencia": "referencias/menina.wav", "descricao": "A ten year old girl, sweet clear voice", "semente": 1, "tom_hz": 320, "legenda": "#a6f58a"},
+    "M": {"nome": "Mãe / mulher", "referencia": "referencias/mulher.wav", "descricao": "A young woman, soft gentle breathy voice", "semente": 1, "tom_hz": 230, "legenda": "#ffb3e0"}
+  }
+}

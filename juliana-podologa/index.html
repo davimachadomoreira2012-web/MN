@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script>
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  TROQUE AQUI O NÚMERO DE WHATSAPP DA JULIANA                 ║
+   ║  Só números: 55 + DDD + telefone. Exemplo: 55DDNNNNNNNNN     ║
+   ║  Todos os botões do site usam este número.                   ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+const WHATSAPP_NUMERO = "5500000000000";
+
+const WHATSAPP_MENSAGEM = "Olá, Juliana! Vi seu site e quero agendar uma avaliação.";
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Juliana Podóloga | Cuidado com os pés e hora marcada</title>
+<meta name="description" content="Podologia com atendimento humanizado: avaliação dos pés, unha encravada, calos, fissuras nos calcanhares e corte técnico das unhas. Agende pelo WhatsApp.">
+<meta name="theme-color" content="#cdeee2">
+
+<!-- Open Graph: é o que aparece ao compartilhar o link no WhatsApp e nas redes.
+     Ao publicar, troque "og-image.png" pelo endereço completo (https://seu-dominio/og-image.png)
+     e acrescente <meta property="og:url"> e <link rel="canonical"> com o endereço do site. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Juliana Podóloga">
+<meta property="og:title" content="Juliana Podóloga">
+<meta property="og:description" content="Cuidado para os seus pés, com calma e hora marcada. Agende sua avaliação pelo WhatsApp.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Juliana Podóloga, com a ilustração de um par de pés sobre fundo verde-menta">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b6b5f'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M9 14c0-4 14-4 14 1 0 4-3 5-3 8 0 5-7 5-7 0 0-3-4-5-4-9z'/%3E%3Ccircle cx='10' cy='8' r='2.6'/%3E%3Ccircle cx='15.500' cy='6.500' r='1.900'/%3E%3Ccircle cx='20' cy='7.500' r='1.700'/%3E%3Ccircle cx='23.500' cy='10' r='1.500'/%3E%3C/g%3E%3C/svg%3E">
+
+<style>
+@font-face { font-family: "Gabarito"; src: url("fonts/gabarito.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Atkinson"; src: url("fonts/atkinson.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+
+:root {
+  --tinta: #0f3b37;      /* texto */
+  --tinta-suave: #3d605b;
+  --verde: #0b6b5f;      /* botões e links */
+  --verde-escuro: #084f47;
+  --agua: #7fd0bd;       /* destaques da ilustração */
+  --menta: #cdeee2;
+  --nevoa: #eff9f5;
+  --branco: #fff;
+  --titulo: "Gabarito", "Trebuchet MS", sans-serif;
+  --texto: "Atkinson", Verdana, sans-serif;
+  --lado: clamp(1.25rem, 5vw, 4rem);
+  --secao: clamp(4rem, 9vw, 7.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 1.125rem/1.6 var(--texto); color: var(--tinta); background: var(--branco); }
+h1, h2, h3, h4, p, ol, ul { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+h1, h2, h3, h4 { font-family: var(--titulo); line-height: 1.1; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 4.6vw, 3.25rem); font-weight: 700; letter-spacing: -.02em; }
+p { text-wrap: pretty; }
+a { color: var(--verde); }
+svg { display: block; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; border-radius: 6px; }
+
+.miolo { max-width: 74rem; margin-inline: auto; padding-inline: var(--lado); }
+.secao { padding-block: var(--secao); }
+.pular { position: absolute; left: 1rem; top: -5rem; z-index: 20; padding: .75rem 1.25rem; background: var(--tinta); color: var(--branco); }
+.pular:focus { top: 1rem; }
+
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; min-height: 3.5rem; padding: .85rem 1.75rem; border-radius: 99px; background: var(--verde); color: var(--branco); font: 600 1.125rem/1.2 var(--titulo); text-decoration: none; transition: background-color .15s; }
+.botao:hover { background: var(--verde-escuro); }
+.botao:focus-visible { border-radius: 99px; }
+.botao svg { width: 1.5rem; height: 1.5rem; flex: none; }
+
+/* Topo */
+.topo { background: var(--menta); }
+.topo nav { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .25rem clamp(1rem, 3vw, 2.25rem); padding-block: 1rem; }
+.topo nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--tinta); text-decoration: none; font-weight: 600; font-size: 1.0625rem; }
+.topo nav a:hover { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 2px; }
+
+.hero { background: var(--menta); overflow: hidden; }
+.hero .miolo { display: grid; grid-template-columns: 1.05fr 1fr; gap: 2rem 3rem; align-items: center; padding-bottom: clamp(3rem, 6vw, 5rem); }
+.hero h1 { font-size: clamp(3.4rem, 9.2vw, 7.25rem); font-weight: 800; letter-spacing: -.04em; line-height: .88; }
+.hero h1 span { display: block; }
+.hero p { max-width: 27rem; margin-block: 1.75rem 2rem; font-size: clamp(1.2rem, 1.8vw, 1.375rem); line-height: 1.5; }
+
+/* Mapa dos pés */
+.mapa { position: relative; width: min(100%, 32rem); margin-inline: auto; }
+.mapa svg { width: 100%; height: auto; }
+.mapa .regiao { fill: var(--agua); transition: fill .15s; }
+.mapa a { position: absolute; display: inline-flex; align-items: center; min-height: 2.75rem; padding: .3rem 1rem; border-radius: 99px; background: var(--tinta); color: var(--branco); font: 600 1rem/1.15 var(--titulo); text-decoration: none; }
+.mapa a:hover { background: var(--verde); }
+.mapa a:focus-visible { border-radius: 99px; }
+.mapa a[href="#unhas"] { left: 0; top: 1%; }
+.mapa a[href="#calos"] { right: 0; top: 34%; }
+.mapa a[href="#hidratacao"] { left: 0; top: 57%; }
+.mapa a[href="#calcanhares"] { right: 0; top: 83%; }
+.mapa:has(a[href="#unhas"]:is(:hover, :focus-visible)) .r-unhas,
+.mapa:has(a[href="#calos"]:is(:hover, :focus-visible)) .r-calos,
+.mapa:has(a[href="#hidratacao"]:is(:hover, :focus-visible)) .r-pele,
+.mapa:has(a[href="#calcanhares"]:is(:hover, :focus-visible)) .r-calcanhar { fill: var(--verde); }
+
+/* Serviços */
+.abertura { max-width: 42rem; }
+.abertura p { margin-top: 1.1rem; font-size: 1.1875rem; color: var(--tinta-suave); }
+.grupo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 1.5rem 3rem; padding-top: clamp(2.5rem, 5vw, 4rem); }
+.grupo-nome { display: flex; align-items: center; gap: 1rem; align-self: start; }
+.grupo-nome svg { width: 3.25rem; height: auto; flex: none; }
+.grupo-nome h3 { font-size: 1.625rem; font-weight: 700; }
+.servicos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.servicos li { padding: 1.5rem; border-radius: 1.25rem; background: var(--nevoa); scroll-margin-top: 2rem; }
+.servicos li:target, .grupo:target .servicos li { background: var(--menta); }
+.servicos h4 { font-size: 1.3125rem; font-weight: 600; margin-bottom: .45rem; }
+.servicos p { font-size: 1.0625rem; color: var(--tinta-suave); }
+.servicos li:target p, .grupo:target .servicos p { color: var(--tinta); }
+.servicos .largo { grid-column: 1 / -1; }
+.aviso { margin-top: 2.5rem; max-width: 44rem; font-size: 1.0625rem; color: var(--tinta-suave); }
+
+/* Passos */
+.passos { background: var(--menta); }
+.passos ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 3rem; counter-reset: passo; }
+.passos li { counter-increment: passo; }
+.passos li::before { content: counter(passo); display: block; font: 800 4.5rem/1 var(--titulo); color: var(--verde); margin-bottom: .75rem; }
+.passos li:nth-child(2) { margin-top: 2.5rem; }
+.passos li:nth-child(3) { margin-top: 5rem; }
+.passos h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: .5rem; }
+
+/* Diferenciais */
+.diferenciais .miolo { display: grid; grid-template-columns: 1fr 1.35fr; gap: 2.5rem 4rem; }
+.diferenciais li + li { margin-top: 2rem; padding-top: 2rem; border-top: 2px solid var(--menta); }
+.diferenciais h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: .4rem; }
+.diferenciais li p { color: var(--tinta-suave); }
+
+/* Perguntas */
+.perguntas { background: var(--nevoa); }
+.perguntas .miolo { max-width: 56rem; }
+.lista { margin-top: 2.5rem; }
+details { border-bottom: 2px solid var(--menta); }
+summary { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding-block: 1.25rem; cursor: pointer; font: 600 1.25rem/1.3 var(--titulo); list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; flex: none; width: .7rem; height: .7rem; margin-right: .4rem; border: solid var(--verde); border-width: 0 3px 3px 0; transform: translateY(-.2rem) rotate(45deg); transition: transform .2s; }
+details[open] summary::after { transform: translateY(.15rem) rotate(225deg); }
+summary:hover { color: var(--verde); }
+details p { padding: 0 3rem 1.5rem 0; max-width: 44rem; }
+
+/* Chamada final e rodapé */
+.final { background: var(--tinta); color: var(--branco); }
+.final .miolo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2rem 4rem; }
+.final h2 { max-width: 14em; }
+.final p { margin-top: 1rem; max-width: 34rem; color: var(--menta); }
+.final .botao { background: var(--menta); color: var(--tinta); }
+.final .botao:hover { background: var(--branco); }
+.final :focus-visible { outline-color: var(--branco); }
+.rodape { padding-block: 2rem; background: var(--tinta); color: var(--menta); border-top: 1px solid #2c5a54; font-size: 1rem; }
+
+.flutuante { display: none; }
+
+@media (max-width: 56rem) {
+  .hero .miolo { grid-template-columns: 1fr; padding-top: 1rem; }
+  .grupo, .diferenciais .miolo { grid-template-columns: 1fr; }
+}
+@media (max-width: 44rem) {
+  .topo nav { justify-content: space-between; }
+  .servicos, .passos ol { grid-template-columns: 1fr; }
+  .passos li:nth-child(n) { margin-top: 0; display: grid; grid-template-columns: 3.5rem 1fr; }
+  .passos li::before { grid-row: span 2; font-size: 3.5rem; margin: 0; }
+  .hero .botao, .final .botao { width: 100%; }
+  .mapa a { font-size: .9375rem; padding-inline: .8rem; }
+  details p { padding-right: 0; }
+  .flutuante { position: fixed; z-index: 10; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 50%; background: var(--verde); color: var(--branco); border: 3px solid var(--branco); box-shadow: 0 4px 14px rgb(15 59 55 / .35); }
+  .flutuante:focus-visible { border-radius: 50%; }
+  .flutuante svg { width: 1.9rem; height: 1.9rem; }
+  .rodape { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+@media print { .flutuante { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- Desenhos reutilizados na página -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="zap" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a9.900 9.900 0 0 0-8.500 15L2 22l5.150-1.450A9.950 9.950 0 1 0 12 2Zm0 18.100a8.100 8.100 0 0 1-4.150-1.130l-.3-.18-3.050.86.83-2.970-.2-.31A8.150 8.150 0 1 1 12 20.100Zm4.500-6.080c-.25-.12-1.460-.72-1.690-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.970-.15.16-.29.180-.54.060a6.700 6.700 0 0 1-3.350-2.930c-.25-.43.25-.4.720-1.340.08-.16.040-.3-.02-.43-.06-.12-.56-1.340-.76-1.840-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.43.060-.66.310-.23.250-.87.850-.87 2.070s.89 2.400 1.010 2.570c.12.16 1.750 2.670 4.240 3.740 1.570.68 2.190.74 2.970.62.480-.07 1.460-.6 1.670-1.170.2-.58.2-1.070.14-1.180-.06-.1-.22-.16-.47-.29Z"/></symbol>
+
+  <path id="corpo" d="M48 190C40 130 90 118 130 128C180 138 212 170 208 225C205 275 186 310 182 360C180 420 165 470 120 470C75 470 62 425 68 375C74 320 56 260 48 190Z"/>
+  <g id="dedos" stroke-linecap="round" fill="none">
+    <path d="M74 78L82 160" stroke-width="56"/><path d="M122 58L124 150" stroke-width="34"/><path d="M156 70L152 160" stroke-width="31"/><path d="M185 92L174 180" stroke-width="29"/><path d="M209 122L190 200" stroke-width="27"/>
+  </g>
+  <g id="dedos-contorno" stroke-linecap="round" fill="none">
+    <path d="M74 78L82 160" stroke-width="66"/><path d="M122 58L124 150" stroke-width="44"/><path d="M156 70L152 160" stroke-width="41"/><path d="M185 92L174 180" stroke-width="39"/><path d="M209 122L190 200" stroke-width="37"/>
+  </g>
+  <g id="pe">
+    <use href="#dedos-contorno" stroke="#0f3b37"/><use href="#corpo" fill="#0f3b37" stroke="#0f3b37" stroke-width="10"/>
+    <use href="#dedos" stroke="#fff"/><use href="#corpo" fill="#fff"/>
+  </g>
+  <g id="f-unhas"><rect x="56" y="55" width="35" height="31" rx="13"/><rect x="112" y="44" width="20" height="20" rx="9"/><rect x="147" y="57" width="18" height="18" rx="8"/><rect x="177" y="80" width="17" height="17" rx="8"/><rect x="202" y="111" width="15" height="15" rx="7"/></g>
+  <path id="f-calos" d="M66 188C62 150 100 142 132 150C172 158 194 184 190 216C187 240 160 228 130 222C98 216 70 228 66 188Z"/>
+  <ellipse id="f-calcanhar" cx="123" cy="414" rx="39" ry="42"/>
+  <path id="f-pele" d="M92 214C116 196 168 208 172 236C172 278 152 318 148 356C144 384 108 384 104 352C104 310 72 238 92 214Z"/>
+</svg>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <nav class="miolo" aria-label="Seções da página">
+    <a href="#servicos">Serviços</a>
+    <a href="#atendimento">Atendimento</a>
+    <a href="#perguntas">Perguntas</a>
+  </nav>
+</header>
+
+<main id="conteudo" tabindex="-1">
+
+  <section class="hero" aria-labelledby="nome">
+    <div class="miolo">
+      <div>
+        <h1 id="nome"><span>Juliana </span><span>Podóloga</span></h1>
+        <p>Cuidado para os seus pés, com calma e hora marcada. O primeiro passo é uma avaliação: agende a sua pelo WhatsApp.</p>
+        <a class="botao" data-whatsapp href="#agendar"><svg aria-hidden="true"><use href="#zap"/></svg>Agendar pelo WhatsApp</a>
+      </div>
+
+      <div class="mapa">
+        <svg viewBox="0 0 520 500" role="img" aria-label="Ilustração de um par de pés: um visto de cima, com as unhas, e outro visto pela sola">
+          <g transform="translate(272 8) scale(-1 1)">
+            <use href="#pe"/>
+            <use href="#f-pele" class="regiao r-pele"/>
+            <use href="#f-unhas" class="regiao r-unhas"/>
+          </g>
+          <g transform="translate(248 8)">
+            <use href="#pe"/>
+            <use href="#f-calos" class="regiao r-calos"/>
+            <use href="#f-calcanhar" class="regiao r-calcanhar"/>
+          </g>
+        </svg>
+        <a href="#unhas">Unhas</a>
+        <a href="#calos">Calos</a>
+        <a href="#hidratacao">Hidratação</a>
+        <a href="#calcanhares">Calcanhares</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="servicos" aria-labelledby="t-servicos">
+    <div class="miolo">
+      <div class="abertura">
+        <h2 id="t-servicos">Do que os seus pés precisam?</h2>
+        <p>Veja os cuidados por região do pé. Se não souber qual escolher, comece pela avaliação.</p>
+      </div>
+
+      <div class="grupo">
+        <div class="grupo-nome">
+          <svg viewBox="20 20 220 470" aria-hidden="true"><use href="#pe"/><use href="#f-pele" fill="#7fd0bd"/><use href="#f-unhas" fill="#7fd0bd"/></svg>
+          <h3>Pé inteiro</h3>
+        </div>
+        <ul class="servicos">
+          <li class="largo"><h4>Avaliação dos pés</h4><p>Uma conversa sobre o que incomoda e uma observação cuidadosa da pele, das unhas e dos pontos de pressão. É daqui que sai a indicação do cuidado.</p></li>
+          <li class="largo" id="pe-diabetico"><h4>Cuidados preventivos com o pé diabético</h4><p>Observação da pele e das unhas, cuidado delicado e orientação para o dia a dia de quem tem diabetes. Complementa o acompanhamento médico e não o substitui.</p></li>
+          <li id="hidratacao"><h4>Hidratação</h4><p>Cuidado para a pele ressecada, com orientação para continuar em casa.</p></li>
+          <li><h4>Reflexologia podal</h4><p>Toques e pressões suaves nos pés, em um momento de pausa e relaxamento.</p></li>
+        </ul>
+      </div>
+
+      <div class="grupo" id="unhas">
+        <div class="grupo-nome">
+          <svg viewBox="20 20 220 470" aria-hidden="true"><use href="#pe"/><use href="#f-unhas" fill="#0b6b5f"/></svg>
+          <h3>Unhas</h3>
+        </div>
+        <ul class="servicos">
+          <li><h4>Unha encravada</h4><p>Avaliação do canto da unha e cuidado para aliviar o incômodo, conforme cada caso.</p></li>
+          <li><h4>Corte técnico das unhas</h4><p>Corte que respeita o formato de cada unha, com instrumentos próprios para os pés.</p></li>
+        </ul>
+      </div>
+
+      <div class="grupo">
+        <div class="grupo-nome">
+          <svg viewBox="20 20 220 470" aria-hidden="true"><use href="#pe"/><use href="#f-calos" fill="#0b6b5f"/><use href="#f-calcanhar" fill="#0b6b5f"/></svg>
+          <h3>Sola e calcanhar</h3>
+        </div>
+        <ul class="servicos">
+          <li id="calos"><h4>Calos e calosidades</h4><p>Redução cuidadosa da pele espessa e conversa sobre o que pode estar causando atrito.</p></li>
+          <li id="calcanhares"><h4>Fissuras nos calcanhares</h4><p>Cuidado com a pele ressecada e com rachaduras, além de orientações para manter em casa.</p></li>
+        </ul>
+      </div>
+
+      <p class="aviso">Cada pé é diferente, e a resposta ao cuidado também. Se a avaliação mostrar algo que precise de atenção médica, você será orientado a procurar esse atendimento.</p>
+    </div>
+  </section>
+
+  <section class="secao passos" id="atendimento" aria-labelledby="t-passos">
+    <div class="miolo">
+      <h2 id="t-passos">Como funciona o atendimento</h2>
+      <ol>
+        <li><h3>Você chama no WhatsApp</h3><p>Conte o que está sentindo e combine com a Juliana o melhor dia e horário.</p></li>
+        <li><h3>A Juliana avalia seus pés</h3><p>Ela ouve sua história, observa pele e unhas e explica o que pode ser feito.</p></li>
+        <li><h3>Vocês cuidam juntos</h3><p>O cuidado é feito com calma, e você sai com orientações para seguir em casa.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="secao diferenciais" aria-labelledby="t-dif">
+    <div class="miolo">
+      <h2 id="t-dif">Para você se sentir seguro e à vontade</h2>
+      <ul>
+        <li><h3>Higiene e materiais esterilizados</h3><p>Instrumentos esterilizados e ambiente preparado para cada atendimento.</p></li>
+        <li><h3>Atendimento humanizado</h3><p>Escuta sem julgamento e explicação de cada etapa. Se algo incomodar, é só avisar.</p></li>
+        <li><h3>Horário agendado</h3><p>Um horário reservado para você, combinado antes pelo WhatsApp.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="secao perguntas" id="perguntas" aria-labelledby="t-faq">
+    <div class="miolo">
+      <h2 id="t-faq">Perguntas frequentes</h2>
+      <div class="lista">
+        <details><summary>O que faz uma podóloga?</summary><p>Cuida da saúde e do conforto dos pés: avalia pele e unhas, trata de calos, unhas encravadas e ressecamento, e orienta sobre os cuidados do dia a dia.</p></details>
+        <details><summary>O atendimento dói?</summary><p>A sensibilidade varia de pessoa para pessoa e conforme o cuidado necessário. Avise se sentir qualquer desconforto, para que o ritmo seja ajustado ou o procedimento interrompido.</p></details>
+        <details><summary>Tenho diabetes. Posso fazer podologia?</summary><p>Conte que tem diabetes já na primeira mensagem, para que a avaliação leve isso em conta. Olhe seus pés todos os dias e não corte calos por conta própria. Se notar ferida, mudança de cor, inchaço ou perda de sensibilidade, procure um serviço de saúde sem esperar pela consulta de podologia.</p></details>
+        <details><summary>A podologia substitui a consulta médica?</summary><p>Não. O cuidado podológico complementa o acompanhamento médico. Sinais de infecção, dor intensa ou feridas que não cicatrizam precisam de avaliação médica.</p></details>
+        <details><summary>De quanto em quanto tempo devo voltar?</summary><p>Depende das suas unhas, da sua pele e da sua rotina. A Juliana sugere um intervalo depois de avaliar os seus pés.</p></details>
+        <details><summary>Qual é o valor e onde fica o atendimento?</summary><p>Valores, local e horários disponíveis são informados pelo WhatsApp. <a data-whatsapp href="#agendar">Pergunte à Juliana</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao final" id="agendar" aria-labelledby="t-final">
+    <div class="miolo">
+      <div>
+        <h2 id="t-final">Vamos cuidar dos seus pés?</h2>
+        <p>Toque no botão e a mensagem já abre pronta. É só enviar para combinar sua avaliação.</p>
+        <noscript><p>Para abrir o WhatsApp por este botão, ative o JavaScript do navegador.</p></noscript>
+      </div>
+      <a class="botao" data-whatsapp href="#agendar"><svg aria-hidden="true"><use href="#zap"/></svg>Agendar pelo WhatsApp</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="miolo"><p>© <span id="ano">2026</span> Juliana Podóloga</p></div>
+</footer>
+
+<a class="flutuante" data-whatsapp href="#agendar" aria-label="Agendar pelo WhatsApp"><svg aria-hidden="true"><use href="#zap"/></svg></a>
+
+<script>
+// Monta o link de todos os botões a partir de WHATSAPP_NUMERO (no topo do arquivo).
+const linkWhatsapp = "https://wa.me/" + WHATSAPP_NUMERO.replace(/\D/g, "") + "?text=" + encodeURIComponent(WHATSAPP_MENSAGEM);
+document.querySelectorAll("[data-whatsapp]").forEach((botao) => {
+  botao.href = linkWhatsapp;
+  botao.target = "_blank";
+  botao.rel = "noopener";
+});
+if (/^550+$/.test(WHATSAPP_NUMERO)) {
+  console.warn("Atenção: troque WHATSAPP_NUMERO, no topo do index.html, pelo número real.");
+}
+document.getElementById("ano").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

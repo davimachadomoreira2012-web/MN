@@ -1,0 +1,59 @@
+<style>
+.c{height:100%;min-height:460px;display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-content:center;padding:24px;box-sizing:border-box;background:#f7f7f6;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.card{--rx:0deg;--ry:0deg;--gx:50%;--gy:50%;position:relative;width:250px;height:350px;border-radius:20px;overflow:hidden;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.9,.3,1),box-shadow .4s;box-shadow:0 20px 40px -22px #0008;color:#fff;cursor:pointer}
+.card.live{transition:transform .08s linear,box-shadow .4s}
+.card:hover{box-shadow:0 36px 50px -24px #000a}
+.card svg{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.08)}
+.shade{position:absolute;inset:0;background:linear-gradient(transparent 35%,var(--tint) 88%)}
+.glare{position:absolute;inset:0;background:radial-gradient(circle at var(--gx) var(--gy),#ffffff40,transparent 50%);opacity:0;transition:opacity .3s;mix-blend-mode:overlay}
+.card:hover .glare{opacity:1}
+.body{position:absolute;left:18px;right:18px;bottom:18px;transform:translateZ(40px)}
+.body h3{margin:0;font-size:24px;letter-spacing:-.01em}
+.body p{margin:2px 0 14px;font-size:12px;opacity:.85}
+.go{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-radius:12px;padding:11px 14px;background:#ffffff26;backdrop-filter:blur(8px);color:#fff;font:600 13px system-ui,sans-serif;cursor:pointer;transition:background .2s}
+.go:hover{background:#ffffff40}
+.go span{transition:transform .25s}.go:hover span{transform:translateX(4px)}
+@media (prefers-reduced-motion:reduce){.card,.card.live{transition:none}}
+</style>
+<div class="c" id="c">
+  <article class="card" style="--tint:#0f4d3c">
+    <svg viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3ea"/><stop offset=".6" stop-color="#eef3f0"/></linearGradient></defs>
+      <rect width="250" height="350" fill="url(#s1)"/>
+      <path d="M-10 200L60 90l40 50 45-80 60 90 55-40v240H-10z" fill="#7d93a3"/>
+      <path d="M60 90l-14 22 14-6 10 12zM145 60l-16 30 18-10 12 14z" fill="#fff"/>
+      <path d="M-10 240l70-50 50 30 60-45 90 60v120H-10z" fill="#3b6b5b"/>
+      <path d="M-10 280c60-20 120-10 270 0v80H-10z" fill="#1f4d3f"/>
+      <path d="M40 290l8-30 8 30zM70 300l10-38 10 38zM200 295l8-30 8 30z" fill="#143529"/>
+    </svg>
+    <div class="shade"></div><div class="glare"></div>
+    <div class="body"><h3>Patagônia</h3><p>1.280 hospedagens · 32 roteiros</p><button class="go">Explorar agora <span>→</span></button></div>
+  </article>
+  <article class="card" style="--tint:#3b2470">
+    <svg viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f9e"/><stop offset=".55" stop-color="#e77d7d"/><stop offset=".75" stop-color="#ffc58a"/></linearGradient></defs>
+      <rect width="250" height="350" fill="url(#s2)"/>
+      <circle cx="170" cy="180" r="34" fill="#ffe2a8"/>
+      <g fill="#2a1c4f"><rect x="10" y="150" width="26" height="200"/><rect x="40" y="110" width="20" height="240"/><path d="M50 110l-10-50h20z"/><rect x="66" y="170" width="30" height="180"/><rect x="100" y="130" width="22" height="220"/><rect x="128" y="200" width="34" height="150"/><rect x="168" y="150" width="20" height="200"/><path d="M178 150l-10-40h20z"/><rect x="194" y="190" width="28" height="160"/><rect x="226" y="160" width="30" height="190"/></g>
+      <g fill="#ffd27a" opacity=".7"><rect x="44" y="140" width="3" height="3"/><rect x="52" y="170" width="3" height="3"/><rect x="104" y="160" width="3" height="3"/><rect x="112" y="200" width="3" height="3"/><rect x="172" y="190" width="3" height="3"/><rect x="232" y="200" width="3" height="3"/><rect x="72" y="210" width="3" height="3"/></g>
+    </svg>
+    <div class="shade"></div><div class="glare"></div>
+    <div class="body"><h3>Skyline</h3><p>2.340 hospedagens · 54 roteiros</p><button class="go">Explorar agora <span>→</span></button></div>
+  </article>
+</div>
+<script>
+{
+  root.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.classList.add('live');
+      // inclina até 12° na direção do cursor e move o brilho junto
+      card.style.setProperty('--ry', (x - .5) * 24 + 'deg');
+      card.style.setProperty('--rx', (.5 - y) * 24 + 'deg');
+      card.style.setProperty('--gx', x * 100 + '%');
+      card.style.setProperty('--gy', y * 100 + '%');
+    });
+    card.addEventListener('pointerleave', () => { card.classList.remove('live'); card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
+  });
+}
+</script>

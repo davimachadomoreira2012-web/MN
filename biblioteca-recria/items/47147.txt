@@ -1,0 +1,13 @@
+nome: Hélice de projetos
+h: 540
+tags: Hero, Portfólio, 3D
+fonts: Anton
+desc: Hero de portfólio num vermelho chapado: o nome cai letra por letra ao lado de um mini retrato, depois as linhas se afastam enquanto uma fita de projetos enrolada em hélice sobe girando.
+prompt:
+Crie um hero de portfólio em fundo vermelho chapado (#ee1d0e) com texto creme (#fbf6ef) e fonte condensada pesada (Anton).
+
+- Navegação em letras pequenas: nome do estúdio, links separados por barras e "Marcar conversa".
+- Título em duas linhas centralizadas e enormes: "OI, EU SOU" e "DAVI.". Cada letra cai de cima com uma mola (cubic-bezier com overshoot), em sequência de 60 ms. Ao lado da primeira linha aparece um pequeno retrato ilustrado com gradientes.
+- Uma fita com 16 cartões de projeto (180×116 px, cada um com uma "imagem" feita de gradiente e uma etiqueta "PROJETO 01"…) enrolada numa hélice 3D: cada cartão fica em ângulo i × 0,62 rad num raio de até 300 px, deslocado 34 px para baixo do anterior, com rotateY acompanhando o ângulo. Os cartões de trás ficam mais apagados.
+- Uma linha do tempo de 0 a 1 em loop (11 s; numa página real, ligada ao scroll): as duas linhas do título se afastam para os lados e a hélice sobe de baixo para cima girando, passando pela frente do texto.
+- Botões "Pausar" e "Repetir entrada". Com prefers-reduced-motion, mostre tudo parado.

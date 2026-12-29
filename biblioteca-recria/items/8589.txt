@@ -1,0 +1,12 @@
+nome: Rastro de ícones
+h: 420
+tags: Cursor, Canvas, Rastro
+desc: O cursor deixa um rastro de pequenos ícones de tecnologia que encolhem e somem. Parado, o rastro desenha um círculo sozinho.
+prompt:
+Crie um efeito de rastro de cursor numa área escura (#03040d) usando um único <canvas>.
+
+Ao mover o ponteiro, a cada 16 px de distância solte um "azulejo": um quadrado de cantos arredondados com fundo translúcido e um ícone de linha por cima (chaves de código, chip, raio, banco de dados, terminal, cerquilha, relógio), desenhados com Path2D num grid de 24×24. Os azulejos alternam entre amarelo, azul, laranja, ciano, lilás e verde.
+
+Cada azulejo começa com uns 32 px e, a cada quadro, perde vida: encolhe, fica transparente, cai um pouquinho e gira levemente até sumir. Mantenha no máximo 90 na tela.
+
+Se o ponteiro ficar parado por 1,5 s (ou fora da área), o rastro passa a desenhar um círculo sozinho no centro, para a área nunca ficar vazia. No meio, um texto azul "Mova o cursor por aqui" que fica mais apagado enquanto o usuário interage. Use devicePixelRatio para o canvas ficar nítido e ResizeObserver para redimensionar.

@@ -1,0 +1,12 @@
+nome: Arco de fotos
+h: 420
+tags: Galeria, Imagens, Hover
+desc: Fotos em leque formando um arco, com a do centro na frente. No hover a foto sobe, cresce e mostra a legenda.
+prompt:
+Crie uma galeria em arco com 7 fotos em fundo branco.
+
+Cada foto é um cartão de 150×190 px com cantos de 16 px e sombra macia. Posicione todas a partir do centro: para o deslocamento o = índice − meio, use translateX(o × espaço) translateY(o² × 7 px) rotate(o × 7°) scale(1 − |o| × 0,05), e z-index maior no meio, para o centro ficar na frente e as pontas descerem formando um arco. Calcule o espaço pela largura disponível (máximo 110 px) com ResizeObserver.
+
+Hover ou foco: a foto sobe 26 px, cresce para 1,14, vai para a frente de todas, ganha sombra maior e mostra uma legenda em pílula translúcida no canto. Use transition de 0,5 s com uma leve mola (cubic-bezier(.3,1.35,.45,1)).
+
+Use imagens próprias; na demo, desenhe "fotos" de arquitetura e interiores só com gradientes CSS. Cada cartão é um <button> com aria-label.

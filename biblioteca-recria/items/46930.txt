@@ -1,0 +1,19 @@
+nome: Hero editorial de autora
+h: 560
+tags: Hero, Editorial, Portfólio
+fonts: Anton
+desc: Hero de portfólio editorial: nome gigante em duas linhas (uma cheia, outra só contorno), retrato ilustrado, livro girando com capas que trocam, carta que se escreve sozinha, abertura com tinta e holofote no cursor.
+prompt:
+Crie um hero editorial para uma autora fictícia, "Luna Vieira", em fundo cinza-papel (#f1f0ec), cor de destaque laranja (#ff4a1c) e fonte condensada pesada (Anton) para o nome.
+
+Composição:
+- Navegação fina no topo: status "• Escrevendo · livro dois" à esquerda, links com o logo "LUNA" no meio e um botão "Contato" com bolinha laranja à direita.
+- Nome enorme em duas linhas: "LUNA" preenchido em laranja e deslocado para a esquerda; "VIEIRA" só com contorno preto (-webkit-text-stroke) e deslocado para a direita.
+- Holofote: uma cópia do nome preenchida em preto fica por cima, mascarada por um radial-gradient de 110 px que segue o cursor, então o contorno "acende" onde o mouse passa.
+- No centro, por cima do nome, um retrato ilustrado em SVG (busto com óculos e casaco escuro), sem foto.
+- À esquerda embaixo: "Autora / Pesquisadora", uma frase de efeito, um traço laranja e um parágrafo curto; abaixo, links sociais.
+- À direita no alto: uma caixa com um livro em 3D que balança em rotateY; a cada ciclo da animação a capa troca de título e cores.
+- À direita embaixo: um cartão "Uma carta para amanhã" com texto em fonte de máquina de escrever que se digita sozinho, com cursor piscando, e passa por 3 cartas.
+- Abertura: uma camada laranja cobre tudo e encolhe com clip-path circle() até sumir, revelando o hero.
+
+Em telas estreitas esconda o livro e a carta.

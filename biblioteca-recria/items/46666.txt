@@ -1,0 +1,14 @@
+nome: Sobre mim em blocos
+h: 600
+tags: Bento, Portfólio, Sobre
+desc: Seção "sobre mim" em grade bento: carrossel de fotos, mini player de música, pasta de fotos que abre no hover e um bilhete adesivo que vira.
+prompt:
+Crie uma seção "Sobre mim" em grade bento, fundo branco, com o rótulo itálico "// Sobre mim" e o título "Quem está por trás dos pixels".
+
+Grade de 3 colunas e 2 linhas (200 px cada), espaço de 12 px, blocos cinza-claro com cantos de 18 px:
+1. Coluna esquerda inteira: carrossel de fotos com crossfade e leve zoom-out (troca a cada 3,5 s), uma etiqueta translúcida com a legenda no topo e pontinhos embaixo, onde o ativo vira uma pílula mais larga. Clicar num ponto troca a foto.
+2. Mini player: disco de vinil feito com gradientes que gira só quando está tocando, nome da música e artista, botão play/pause redondo preto, barra de progresso e tempo (música fictícia de 3:24).
+3. Pasta de fotos: pasta cinza com aba, três fotos espiando por dentro. No hover/foco as fotos sobem e se abrem em leque (-14°, 0°, 14°) com efeito de mola e a frente da pasta inclina para trás. Rótulo "Viagem ao Chile" com selo "48 fotos".
+4. Duas colunas embaixo: um bilhete adesivo amarelo levemente torto com fita no topo; no hover ele levanta; ao clicar ele vira em 3D e mostra uma mensagem no verso. Abaixo, o texto "Tenho uma surpresa pra você".
+
+Em telas abaixo de 640 px, o carrossel ocupa a largura toda em cima e o resto vira 2 colunas.

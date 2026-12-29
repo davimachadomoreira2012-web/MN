@@ -1,0 +1,65 @@
+<style>
+.c{--a:#1f2fb8;--b:#6676ff;--bg1:#eef1ff;--bg2:#dde3ff;--ink:#0d0f1c;position:relative;height:100%;min-height:500px;overflow:hidden;background:var(--bg1);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;perspective:900px}
+.tiles{position:absolute;inset:0;display:grid;transform-style:preserve-3d}
+.t{background-image:radial-gradient(120% 70% at 50% 112%,var(--a) 0 40%,var(--b) 44%,#c4ccff 49%,transparent 64%),radial-gradient(60% 50% at 20% 20%,#ffffffaa,transparent 70%),linear-gradient(var(--bg1),var(--bg2));background-repeat:no-repeat;outline:.5px solid #ffffff55;will-change:transform,opacity;transition:transform 1.2s cubic-bezier(.16,.84,.24,1),opacity .9s ease}
+.hero{position:relative;z-index:2;height:100%;min-height:500px;display:grid;place-items:center;text-align:center;padding:0 6%;box-sizing:border-box;pointer-events:none}
+.hero>div{pointer-events:auto;transition:opacity .5s,transform .5s}
+small{letter-spacing:.3em;font-size:11px;color:#555b80}
+h2{font:800 clamp(38px,7vw,72px)/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.03em;margin:12px 0 14px;text-wrap:balance}
+p{max-width:44ch;margin:0 auto 22px;color:#444a68}
+.bt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.bt a{padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:600;font-size:14px}
+.p1{background:var(--ink);color:#fff}.p2{background:#fff9;color:var(--ink);border:1px solid #c9cfee;backdrop-filter:blur(6px)}
+nav{position:absolute;z-index:3;left:5%;right:5%;top:16px;display:flex;justify-content:space-between;font-size:13px}nav b{letter-spacing:.12em;font-size:12px}nav span{display:flex;gap:18px;color:#444}
+.ctl{position:absolute;z-index:3;left:5%;right:5%;bottom:14px;display:flex;align-items:center;gap:12px;font-size:12px;color:#555b80}
+.ctl input{flex:1;max-width:260px;accent-color:var(--a)}
+.ctl button{border:1px solid #c9cfee;background:#fff9;border-radius:99px;padding:6px 12px;font:inherit;cursor:pointer;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.t{transition:none}}
+</style>
+<div class="c" id="c">
+  <div class="tiles" id="tiles"></div>
+  <nav><b>ESTÚDIO NORTE</b><span>Trabalhos · Serviços · Contato</span></nav>
+  <div class="hero"><div id="txt"><small>APRESENTANDO</small><h2>Tudo no seu lugar</h2><p>Ferramentas soltas, dados espalhados e processos pela metade, juntos num sistema que roda sozinho.</p><div class="bt"><a class="p1" href="#">Começar um projeto</a><a class="p2" href="#">Ver trabalhos</a></div></div></div>
+  <div class="ctl"><label for="sc">Rolagem</label><input type="range" id="sc" min="0" max="100" value="0"><button id="re">Montar de novo</button></div>
+</div>
+<script>
+{
+  const c = root.getElementById('c'), box = root.getElementById('tiles'), sc = root.getElementById('sc'), txt = root.getElementById('txt');
+  const COLS = 10, ROWS = 6;
+  box.style.gridTemplate = `repeat(${ROWS},1fr)/repeat(${COLS},1fr)`;
+  const tiles = [];
+  for (let r = 0; r < ROWS; r++) for (let q = 0; q < COLS; q++) {
+    const el = document.createElement('div'); el.className = 't';
+    // cada peça mostra só o seu pedaço do mesmo cartaz
+    const pos = `${q / (COLS - 1) * 100}% ${r / (ROWS - 1) * 100}%`;
+    el.style.backgroundSize = `${COLS * 100}% ${ROWS * 100}%`;
+    el.style.backgroundPosition = pos;
+    const dx = q - (COLS - 1) / 2, dy = r - (ROWS - 1) / 2, d = Math.hypot(dx / COLS, dy / ROWS);
+    const rnd = () => Math.random() - .5;
+    tiles.push({el, dx, dy, d, rx: rnd() * 900, ry: rnd() * 700, rz: -400 - Math.random() * 900, ax: rnd() * 180, ay: rnd() * 180});
+    box.appendChild(el);
+  }
+  const far = t => `translate3d(${t.rx}px,${t.ry}px,${t.rz}px) rotateX(${t.ax}deg) rotateY(${t.ay}deg)`;
+  function scatter(k) {
+    // k: 0 = montado, 1 = espalhado (como se a página tivesse rolado)
+    tiles.forEach(t => {
+      const s = Math.max(0, Math.min(1, k * 1.6 - t.d * .8));
+      t.el.style.transitionDelay = '0ms';
+      t.el.style.transform = s ? `translate3d(${t.dx * 80 * s}px,${t.dy * 90 * s - 120 * s}px,${300 * s}px) rotateX(${t.ax * s}deg) rotateY(${t.ay * s}deg)` : 'none';
+      t.el.style.opacity = 1 - s;
+    });
+    txt.style.opacity = 1 - k * 1.4; txt.style.transform = `translateY(${-k * 60}px)`;
+  }
+  function assemble() {
+    sc.value = 0; txt.style.opacity = 0;
+    tiles.forEach(t => { t.el.style.transition = 'none'; t.el.style.transform = far(t); t.el.style.opacity = 0; });
+    box.offsetWidth;
+    tiles.forEach(t => { t.el.style.transition = ''; t.el.style.transitionDelay = 100 + t.d * 1400 + 'ms'; t.el.style.transform = 'none'; t.el.style.opacity = 1; });
+    setTimeout(() => { txt.style.opacity = 1; txt.style.transform = 'none'; }, 1300);
+  }
+  sc.addEventListener('input', () => scatter(sc.value / 100));
+  root.getElementById('re').addEventListener('click', assemble);
+  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); assemble(); } }, {threshold: .3});
+  io.observe(c);
+}
+</script>

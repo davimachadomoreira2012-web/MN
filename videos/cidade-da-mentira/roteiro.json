@@ -1,0 +1,284 @@
+{
+ "titulo": "A Cidade Onde Toda Mentira Acendia a Luz",
+ "duracao_estimada": 90.5,
+ "velocidade": {
+  "N": 1.08,
+  "P": 1.0,
+  "S": 1.0,
+  "M": 1.0
+ },
+ "cenas": [
+  {
+   "cena": 1,
+   "titulo": "O gancho",
+   "inicio": 0.1,
+   "fim": 3.4,
+   "falas": [
+    0
+   ],
+   "imagem": "Rua escura à noite. Um homem de terno fala na calçada, com o nariz empinado. Em \"acende\", a casa atrás dele acende inteira e ele leva um susto.",
+   "som": "Grilos; em \"acende\", clique de interruptor com brilho mágico (magia); batida seca (baque) em \"casa\"."
+  },
+  {
+   "cena": 2,
+   "titulo": "Ninguém engana ninguém",
+   "inicio": 3.4,
+   "fim": 11.7,
+   "falas": [
+    1
+   ],
+   "imagem": "Corte 1: vizinha segura um suéter horrível com sorriso amarelo; em \"acendeu\", a janela dela acende. Corte 2: prefeito no palanque, ao lado de um buraco enorme; em \"inteira\", a prefeitura acende janela por janela.",
+   "som": "Música alegre; pop na primeira luz; sequência de pops subindo na prefeitura; mola (boing) quando o prefeito encolhe."
+  },
+  {
+   "cena": 3,
+   "titulo": "A casa do morro",
+   "inicio": 11.7,
+   "fim": 19.4,
+   "falas": [
+    2
+   ],
+   "imagem": "A câmera sobe da cidade até uma casinha sozinha, brilhando num morro de frente para o mar. PISTA: o mar atrás está completamente preto. Moradores cochicham e apontam.",
+   "som": "A música cai para um clima de mistério; vento; nota suspensa (misterio) em \"maior mentirosa\"."
+  },
+  {
+   "cena": 4,
+   "titulo": "A mentira da mãe",
+   "inicio": 19.4,
+   "fim": 29.9,
+   "falas": [
+    3,
+    4,
+    5
+   ],
+   "imagem": "Cozinha simples. Lia, 9 anos, capa de chuva amarela e boné azul de marinheiro grande demais (PISTA). A mãe vira o rosto. Em \"brilhou\", a luz bate nas duas e Lia entende que é mentira.",
+   "som": "Caixinha de música triste; relógio; em \"brilhou\", brilho lento e grave, sem alegria."
+  },
+  {
+   "cena": 5,
+   "titulo": "A subida",
+   "inicio": 29.9,
+   "fim": 37.2,
+   "falas": [
+    6,
+    7
+   ],
+   "imagem": "Lia sobe a trilha com uma lanterna, com a casa acesa lá em cima. A porta abre rangendo: uma velhinha de xale, pequena e doce, nada assustadora.",
+   "som": "Passos na terra; vento; porta rangendo (porta); a música para na pergunta."
+  },
+  {
+   "cena": 6,
+   "titulo": "O mar preto",
+   "inicio": 37.2,
+   "fim": 49.7,
+   "falas": [
+    8,
+    9
+   ],
+   "imagem": "Pela janela, o mar escuro ocupa a tela toda. Um barquinho de brinquedo está no parapeito. Close na mão da velhinha tocando o barquinho.",
+   "som": "Ondas distantes; piano só com notas soltas; silêncio de meio segundo depois de \"volta\"."
+  },
+  {
+   "cena": 7,
+   "titulo": "A mesma mentira",
+   "inicio": 49.7,
+   "fim": 59.4,
+   "falas": [
+    10,
+    11,
+    12
+   ],
+   "imagem": "PRIMEIRA VIRADA. A velhinha fala olhando o mar, com uma lágrima. Em \"farol\", a casa explode em luz e um facho atravessa o mar escuro.",
+   "som": "Quase silêncio na mentira; em \"farol\", subida (cresce) e explosão suave de luz (explode) com a música emocionante."
+  },
+  {
+   "cena": 8,
+   "titulo": "A foto",
+   "inicio": 59.4,
+   "fim": 64.6,
+   "falas": [
+    13
+   ],
+   "imagem": "PLOT TWIST. Foto antiga de um homem sorrindo com um boné azul. Em \"pai de Lia\", a tela divide: o boné da foto e o boné na cabeça da Lia, iguais. Ela e a avó se olham.",
+   "som": "A música para de uma vez; batida de coração; baque em \"pai\"."
+  },
+  {
+   "cena": 9,
+   "titulo": "Todas juntas",
+   "inicio": 64.6,
+   "fim": 76.5,
+   "falas": [
+    14,
+    15,
+    16
+   ],
+   "imagem": "Lia desce o morro correndo e toca o sino da praça. Moradores gritam mentiras engraçadas nas janelas, cada um com sua luz. Em \"rua por rua\", vista de cima: a cidade se ilumina em ondas até virar um farol gigante.",
+   "som": "Sino; música de aventura acelerando; um pop para cada mentira; subida longa e explosão de luz em \"acendeu\"."
+  },
+  {
+   "cena": 10,
+   "titulo": "A espera",
+   "inicio": 76.5,
+   "fim": 82.5,
+   "falas": [
+    17,
+    18
+   ],
+   "imagem": "Todos na praia, de mãos dadas, olhando o escuro. Um pontinho surge no horizonte: um barquinho. Close no homem barbudo do barco, com o rosto iluminado. Lia tira o boné e corre para a água.",
+   "som": "Música para; só ondas e vento; uma nota aguda quando o barquinho aparece; tema emocionante no abraço."
+  },
+  {
+   "cena": 11,
+   "titulo": "Frase de impacto",
+   "inicio": 82.5,
+   "fim": 90.5,
+   "falas": [
+    19
+   ],
+   "imagem": "Pai, Lia, mãe e avó abraçados na praia, pequenos, diante da cidade acesa. A câmera se afasta. A tela escurece, sobra só a casinha do morro brilhando e o texto: \"SÓ A SAUDADE MOSTRA O CAMINHO DE CASA.\"",
+   "som": "A música cresce e termina em uma nota só; ondas; clique final e a luz da casinha se apaga."
+  }
+ ],
+ "falas": [
+  {
+   "quem": "N",
+   "texto": "Nessa cidade, mentir *acende a luz da sua *casa!",
+   "emocao": "intense, surprising, energetic",
+   "pausa": 0.25,
+   "tomada": 1
+  },
+  {
+   "quem": "N",
+   "texto": "A vizinha disse que *amou o presente... *acendeu. O prefeito jurou que ia consertar a rua... acendeu a prefeitura *inteira!",
+   "emocao": "playful, funny, building up",
+   "pausa": 0.3,
+   "tomada": 0
+  },
+  {
+   "quem": "N",
+   "texto": "Mas uma casa, no alto do *morro, ficava acesa *todas as noites. Diziam que ali morava a *maior mentirosa do mundo.",
+   "emocao": "mysterious, low voice, gossiping",
+   "pausa": 0.35,
+   "tomada": 0
+  },
+  {
+   "quem": "N",
+   "texto": "Na casa da Lia, a luz só acendeu *uma vez. Foi quando ela perguntou:",
+   "emocao": "soft, intimate, slower",
+   "pausa": 0.15,
+   "tomada": 1
+  },
+  {
+   "quem": "S",
+   "texto": "Mãe, cadê o meu *pai?",
+   "emocao": "innocent, curious, gentle",
+   "pausa": 0.25,
+   "tomada": 1
+  },
+  {
+   "quem": "N",
+   "texto": "Viajando, respondeu a mãe. E a casa inteira *brilhou.",
+   "emocao": "sad, quiet, meaningful",
+   "pausa": 0.4,
+   "tomada": 1
+  },
+  {
+   "quem": "N",
+   "texto": "Então, numa noite, Lia subiu o morro para *descobrir a verdade.",
+   "emocao": "determined, adventurous, whispering at the end",
+   "pausa": 0.2,
+   "tomada": 1
+  },
+  {
+   "quem": "S",
+   "texto": "Por que a senhora mente *tanto?",
+   "emocao": "curious, clear, asking a direct question",
+   "pausa": 0.4,
+   "tomada": 3
+  },
+  {
+   "quem": "N",
+   "texto": "A velhinha não se ofendeu. Só apontou para o *mar... *preto, sem farol, sem *estrela.",
+   "emocao": "slow, suspenseful, melancholic",
+   "pausa": 0.25,
+   "tomada": 0
+  },
+  {
+   "quem": "M",
+   "texto": "Meu filho saiu para *pescar... e não achou o caminho de *volta.",
+   "emocao": "elderly woman, gentle, tired, holding back tears",
+   "pausa": 0.45,
+   "tomada": 1
+  },
+  {
+   "quem": "N",
+   "texto": "Por isso, toda noite, ela ia até a janela e contava a *mesma mentira.",
+   "emocao": "tender, revealing a secret",
+   "pausa": 0.3,
+   "tomada": 0
+  },
+  {
+   "quem": "M",
+   "texto": "Eu não sinto *falta dele.",
+   "emocao": "elderly woman, whispering, voice breaking",
+   "pausa": 0.35,
+   "tomada": 0
+  },
+  {
+   "quem": "N",
+   "texto": "E a casa virava um *farol!",
+   "emocao": "awed, emotional, bright",
+   "pausa": 0.45,
+   "tomada": 0
+  },
+  {
+   "quem": "N",
+   "texto": "Foi aí que Lia viu a *foto na parede. O filho dela... era o *pai de Lia.",
+   "emocao": "shocked, breathless, slow reveal",
+   "pausa": 0.5,
+   "tomada": 0
+  },
+  {
+   "quem": "N",
+   "texto": "Uma casa só era *pouco. Mas... e *todas juntas?",
+   "emocao": "thinking, then sudden idea, hopeful",
+   "pausa": 0.2,
+   "tomada": 1
+  },
+  {
+   "quem": "S",
+   "texto": "Gente, todo mundo *mentindo! *Agora!",
+   "emocao": "excited, loud, clear, calling everybody",
+   "pausa": 0.25,
+   "tomada": 1
+  },
+  {
+   "quem": "N",
+   "texto": "Eu *adoro segunda-feira! Eu *nunca choro em filme! E, rua por rua, a cidade inteira *acendeu!",
+   "emocao": "joyful, funny, then triumphant and loud",
+   "pausa": 0.6,
+   "tomada": 0
+  },
+  {
+   "quem": "N",
+   "texto": "Silêncio. Só o barulho das *ondas. Até que, lá no *fundo...",
+   "emocao": "quiet, low voice, very slow, suspenseful",
+   "pausa": 0.7,
+   "tomada": 2
+  },
+  {
+   "quem": "P",
+   "texto": "Eu vi a *luz.",
+   "emocao": "exhausted, moved, relieved",
+   "pausa": 2.0,
+   "tomada": 0
+  },
+  {
+   "quem": "N",
+   "texto": "Nessa cidade, toda mentira acende uma luz. Mas só a *saudade... mostra o caminho de *casa.",
+   "emocao": "warm, wise, emotional, slow final line",
+   "pausa": 0.2,
+   "tomada": 1
+  }
+ ]
+}

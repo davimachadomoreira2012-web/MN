@@ -22,7 +22,7 @@
   {
    "quem": "S",
    "texto": "Por que você me *deixou?",
-   "emocao": "sad, hurt, about to cry",
+   "emocao": "sad, quiet, gentle",
    "pausa": 0.35
   },
   {
@@ -52,7 +52,7 @@
   {
    "quem": "N",
    "texto": "Ele precisava encher o balão com o *maior sonho dele. E sabe qual era? *Ser *pai.",
-   "emocao": "warm, emotional, tender",
+   "emocao": "low warm voice, calm, tender, emotional",
    "pausa": 0.35
   },
   {
@@ -99,8 +99,8 @@
   },
   {
    "quem": "S",
-   "texto": "*Papai!",
-   "emocao": "joyful, shouting with happiness",
+   "texto": "*Papai! É você!",
+   "emocao": "happy, loving, relieved",
    "pausa": 1.2
   },
   {
@@ -112,7 +112,7 @@
   {
    "quem": "N",
    "texto": "Tinha *alguém lá dentro. Uma *mulher... com os olhos *iguais aos dela.",
-   "emocao": "whispering, scared, mysterious",
+   "emocao": "mysterious, suspenseful, low voice, strong emphasis on key words",
    "pausa": 0.35
   },
   {

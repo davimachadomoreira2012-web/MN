@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <script>
 /* ╔══════════════════════════════════════════════════════════════╗
-   ║  TROQUE AQUI O NÚMERO DE WHATSAPP DA JULIANA                 ║
-   ║  Só números: 55 + DDD + telefone. Exemplo: 55DDNNNNNNNNN     ║
-   ║  Todos os botões do site usam este número.                   ║
+   ║  NÚMERO DE WHATSAPP DA JULIANA                               ║
+   ║  Só números: 55 + DDD + telefone.                            ║
+   ║  Todos os botões e o número exibido no site usam este valor. ║
    ╚══════════════════════════════════════════════════════════════╝ */
-const WHATSAPP_NUMERO = "5500000000000";
+const WHATSAPP_NUMERO = "5511967036564";
 
 const WHATSAPP_MENSAGEM = "Olá, Juliana! Vi seu site e quero agendar uma avaliação.";
 </script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Juliana Podóloga | Cuidado com os pés e hora marcada</title>
-<meta name="description" content="Podologia com atendimento humanizado: avaliação dos pés, unha encravada, calos, fissuras nos calcanhares e corte técnico das unhas. Agende pelo WhatsApp.">
+<title>Podologia é Arte — Juliana Podóloga | Guarulhos - SP</title>
+<meta name="description" content="Podologia é Arte, clínica especializada em tratamento podal em Guarulhos - SP. Atendimento de terça a sábado, com hora marcada. Agende pelo WhatsApp.">
 <meta name="theme-color" content="#cdeee2">
 
 <!-- Open Graph: é o que aparece ao compartilhar o link no WhatsApp e nas redes.
@@ -23,20 +23,41 @@ const WHATSAPP_MENSAGEM = "Olá, Juliana! Vi seu site e quero agendar uma avalia
      e acrescente <meta property="og:url"> e <link rel="canonical"> com o endereço do site. -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="Juliana Podóloga">
-<meta property="og:title" content="Juliana Podóloga">
-<meta property="og:description" content="Cuidado para os seus pés, com calma e hora marcada. Agende sua avaliação pelo WhatsApp.">
+<meta property="og:site_name" content="Podologia é Arte">
+<meta property="og:title" content="Podologia é Arte — Juliana Podóloga | Guarulhos - SP">
+<meta property="og:description" content="Clínica especializada em tratamento podal em Guarulhos - SP. Terça a sábado, com hora marcada. Agende pelo WhatsApp.">
 <meta property="og:image" content="og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Juliana Podóloga, com a ilustração de um par de pés sobre fundo verde-menta">
+<meta property="og:image:alt" content="Podologia é Arte — Juliana Podóloga, Guarulhos - SP, com a ilustração de um par de pés sobre fundo verde-menta">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b6b5f'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M9 14c0-4 14-4 14 1 0 4-3 5-3 8 0 5-7 5-7 0 0-3-4-5-4-9z'/%3E%3Ccircle cx='10' cy='8' r='2.6'/%3E%3Ccircle cx='15.500' cy='6.500' r='1.900'/%3E%3Ccircle cx='20' cy='7.500' r='1.700'/%3E%3Ccircle cx='23.500' cy='10' r='1.500'/%3E%3C/g%3E%3C/svg%3E">
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Podologia é Arte",
+  "alternateName": "Juliana Podóloga",
+  "description": "Clínica especializada em tratamento podal.",
+  "telephone": "+55 11 96703-6564",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Av. José Rangel Filho, 884 - Jardim Ponte Alta I",
+    "addressLocality": "Guarulhos",
+    "addressRegion": "SP",
+    "postalCode": "07179-350",
+    "addressCountry": "BR"
+  }
+}
+</script>
+
 <style>
 @font-face { font-family: "Gabarito"; src: url("fonts/gabarito.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
 @font-face { font-family: "Atkinson"; src: url("fonts/atkinson.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+/* Algarismos sem o zero cortado, para telefone e CEP ficarem mais claros */
+@font-face { font-family: "Algarismos"; src: url("fonts/gabarito.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+30-39; }
 
 :root {
   --tinta: #0f3b37;      /* texto */
@@ -48,7 +69,7 @@ const WHATSAPP_MENSAGEM = "Olá, Juliana! Vi seu site e quero agendar uma avalia
   --nevoa: #eff9f5;
   --branco: #fff;
   --titulo: "Gabarito", "Trebuchet MS", sans-serif;
-  --texto: "Atkinson", Verdana, sans-serif;
+  --texto: "Algarismos", "Atkinson", Verdana, sans-serif;
   --lado: clamp(1.25rem, 5vw, 4rem);
   --secao: clamp(4rem, 9vw, 7.5rem);
 }
@@ -85,7 +106,8 @@ svg { display: block; }
 .hero .miolo { display: grid; grid-template-columns: 1.05fr 1fr; gap: 2rem 3rem; align-items: center; padding-bottom: clamp(3rem, 6vw, 5rem); }
 .hero h1 { font-size: clamp(3.4rem, 9.2vw, 7.25rem); font-weight: 800; letter-spacing: -.04em; line-height: .88; }
 .hero h1 span { display: block; }
-.hero p { max-width: 27rem; margin-block: 1.75rem 2rem; font-size: clamp(1.2rem, 1.8vw, 1.375rem); line-height: 1.5; }
+.hero h1 .pessoa { margin-top: 1.1rem; font-size: clamp(1.6rem, 3.2vw, 2.375rem); font-weight: 600; letter-spacing: -.015em; line-height: 1.1; }
+.hero p { max-width: 29rem; margin-block: 1.75rem 2rem; font-size: clamp(1.2rem, 1.8vw, 1.375rem); line-height: 1.5; }
 
 /* Mapa dos pés */
 .mapa { position: relative; width: min(100%, 32rem); margin-inline: auto; }
@@ -120,7 +142,7 @@ svg { display: block; }
 .aviso { margin-top: 2.5rem; max-width: 44rem; font-size: 1.0625rem; color: var(--tinta-suave); }
 
 /* Passos */
-.passos { background: var(--menta); }
+.passos { background: var(--nevoa); }
 .passos ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 3rem; counter-reset: passo; }
 .passos li { counter-increment: passo; }
 .passos li::before { content: counter(passo); display: block; font: 800 4.5rem/1 var(--titulo); color: var(--verde); margin-bottom: .75rem; }
@@ -133,6 +155,15 @@ svg { display: block; }
 .diferenciais li + li { margin-top: 2rem; padding-top: 2rem; border-top: 2px solid var(--menta); }
 .diferenciais h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: .4rem; }
 .diferenciais li p { color: var(--tinta-suave); }
+
+/* Endereço e horários */
+.local { background: var(--menta); }
+.local dl { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem clamp(1.5rem, 4vw, 3.5rem); margin: 2.75rem 0 0; }
+.local dt { font: 700 1.5rem/1.1 var(--titulo); margin-bottom: .6rem; }
+.local dd { margin: 0; }
+.local address { font-style: normal; }
+.local dd p + p { margin-top: .35rem; }
+.local dd a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; text-underline-offset: .25em; color: var(--verde-escuro); }
 
 /* Perguntas */
 .perguntas { background: var(--nevoa); }
@@ -151,16 +182,19 @@ details p { padding: 0 3rem 1.5rem 0; max-width: 44rem; }
 .final .miolo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2rem 4rem; }
 .final h2 { max-width: 14em; }
 .final p { margin-top: 1rem; max-width: 34rem; color: var(--menta); }
+.final p a { color: inherit; font-weight: 700; white-space: nowrap; }
 .final .botao { background: var(--menta); color: var(--tinta); }
 .final .botao:hover { background: var(--branco); }
 .final :focus-visible { outline-color: var(--branco); }
+.rodape .miolo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
+.rodape .credito { font-size: .9375rem; }
 .rodape { padding-block: 2rem; background: var(--tinta); color: var(--menta); border-top: 1px solid #2c5a54; font-size: 1rem; }
 
 .flutuante { display: none; }
 
 @media (max-width: 56rem) {
   .hero .miolo { grid-template-columns: 1fr; padding-top: 1rem; }
-  .grupo, .diferenciais .miolo { grid-template-columns: 1fr; }
+  .grupo, .diferenciais .miolo, .local dl { grid-template-columns: 1fr; }
 }
 @media (max-width: 44rem) {
   .topo nav { justify-content: space-between; }
@@ -171,6 +205,7 @@ details p { padding: 0 3rem 1.5rem 0; max-width: 44rem; }
   .mapa a { font-size: .9375rem; padding-inline: .8rem; }
   details p { padding-right: 0; }
   .flutuante { position: fixed; z-index: 10; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 50%; background: var(--verde); color: var(--branco); border: 3px solid var(--branco); box-shadow: 0 4px 14px rgb(15 59 55 / .35); }
+  .flutuante.oculto { visibility: hidden; }
   .flutuante:focus-visible { border-radius: 50%; }
   .flutuante svg { width: 1.9rem; height: 1.9rem; }
   .rodape { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
@@ -210,7 +245,7 @@ details p { padding: 0 3rem 1.5rem 0; max-width: 44rem; }
 <header class="topo">
   <nav class="miolo" aria-label="Seções da página">
     <a href="#servicos">Serviços</a>
-    <a href="#atendimento">Atendimento</a>
+    <a href="#local">Endereço</a>
     <a href="#perguntas">Perguntas</a>
   </nav>
 </header>
@@ -220,9 +255,9 @@ details p { padding: 0 3rem 1.5rem 0; max-width: 44rem; }
   <section class="hero" aria-labelledby="nome">
     <div class="miolo">
       <div>
-        <h1 id="nome"><span>Juliana </span><span>Podóloga</span></h1>
-        <p>Cuidado para os seus pés, com calma e hora marcada. O primeiro passo é uma avaliação: agende a sua pelo WhatsApp.</p>
-        <a class="botao" data-whatsapp href="#agendar"><svg aria-hidden="true"><use href="#zap"/></svg>Agendar pelo WhatsApp</a>
+        <h1 id="nome"><span>Podologia </span><span>é Arte </span><span class="pessoa">Juliana Podóloga</span></h1>
+        <p>Clínica especializada em tratamento podal, em Guarulhos&nbsp;-&nbsp;SP. Atendimento de terça a sábado, somente com hora marcada.</p>
+        <a class="botao" data-whatsapp href="https://wa.me/5511967036564"><svg aria-hidden="true"><use href="#zap"/></svg>Agendar pelo WhatsApp</a>
       </div>
 
       <div class="mapa">
@@ -249,8 +284,8 @@ details p { padding: 0 3rem 1.5rem 0; max-width: 44rem; }
   <section class="secao" id="servicos" aria-labelledby="t-servicos">
     <div class="miolo">
       <div class="abertura">
-        <h2 id="t-servicos">Do que os seus pés precisam?</h2>
-        <p>Veja os cuidados por região do pé. Se não souber qual escolher, comece pela avaliação.</p>
+        <h2 id="t-servicos">Exemplos de cuidados da podologia</h2>
+        <p>Esta é uma lista geral, organizada por região do pé. Os serviços e valores são confirmados pelo WhatsApp.</p>
       </div>
 
       <div class="grupo">
@@ -259,10 +294,10 @@ details p { padding: 0 3rem 1.5rem 0; max-width: 44rem; }
           <h3>Pé inteiro</h3>
         </div>
         <ul class="servicos">
-          <li class="largo"><h4>Avaliação dos pés</h4><p>Uma conversa sobre o que incomoda e uma observação cuidadosa da pele, das unhas e dos pontos de pressão. É daqui que sai a indicação do cuidado.</p></li>
-          <li class="largo" id="pe-diabetico"><h4>Cuidados preventivos com o pé diabético</h4><p>Observação da pele e das unhas, cuidado delicado e orientação para o dia a dia de quem tem diabetes. Complementa o acompanhamento médico e não o substitui.</p></li>
-          <li id="hidratacao"><h4>Hidratação</h4><p>Cuidado para a pele ressecada, com orientação para continuar em casa.</p></li>
-          <li><h4>Reflexologia podal</h4><p>Toques e pressões suaves nos pés, em um momento de pausa e relaxamento.</p></li>
+          <li class="largo"><h4>Avaliação dos pés</h4><p>Observação da pele, das unhas e dos pontos de pressão, para entender do que cada pé precisa.</p></li>
+          <li class="largo" id="pe-diabetico"><h4>Cuidados preventivos com o pé diabético</h4><p>Atenção à pele e às unhas de quem tem diabetes. Complementa o acompanhamento médico e não o substitui.</p></li>
+          <li id="hidratacao"><h4>Hidratação</h4><p>Cuidado voltado para a pele ressecada dos pés.</p></li>
+          <li><h4>Reflexologia podal</h4><p>Toques e pressões em pontos dos pés, em geral associados a relaxamento.</p></li>
         </ul>
       </div>
 
@@ -272,8 +307,8 @@ details p { padding: 0 3rem 1.5rem 0; max-width: 44rem; }
           <h3>Unhas</h3>
         </div>
         <ul class="servicos">
-          <li><h4>Unha encravada</h4><p>Avaliação do canto da unha e cuidado para aliviar o incômodo, conforme cada caso.</p></li>
-          <li><h4>Corte técnico das unhas</h4><p>Corte que respeita o formato de cada unha, com instrumentos próprios para os pés.</p></li>
+          <li><h4>Unha encravada</h4><p>Cuidado com o canto da unha que incomoda, conforme cada caso.</p></li>
+          <li><h4>Corte técnico das unhas</h4><p>Corte que considera o formato de cada unha.</p></li>
         </ul>
       </div>
 
@@ -283,34 +318,45 @@ details p { padding: 0 3rem 1.5rem 0; max-width: 44rem; }
           <h3>Sola e calcanhar</h3>
         </div>
         <ul class="servicos">
-          <li id="calos"><h4>Calos e calosidades</h4><p>Redução cuidadosa da pele espessa e conversa sobre o que pode estar causando atrito.</p></li>
-          <li id="calcanhares"><h4>Fissuras nos calcanhares</h4><p>Cuidado com a pele ressecada e com rachaduras, além de orientações para manter em casa.</p></li>
+          <li id="calos"><h4>Calos e calosidades</h4><p>Cuidado com as áreas de pele espessa, comuns em pontos de atrito.</p></li>
+          <li id="calcanhares"><h4>Fissuras nos calcanhares</h4><p>Cuidado com a pele ressecada e com rachaduras.</p></li>
         </ul>
       </div>
 
-      <p class="aviso">Cada pé é diferente, e a resposta ao cuidado também. Se a avaliação mostrar algo que precise de atenção médica, você será orientado a procurar esse atendimento.</p>
+      <p class="aviso">Dor intensa, feridas ou sinais de infecção precisam de avaliação médica.</p>
     </div>
   </section>
 
   <section class="secao passos" id="atendimento" aria-labelledby="t-passos">
     <div class="miolo">
-      <h2 id="t-passos">Como funciona o atendimento</h2>
+      <h2 id="t-passos">Como agendar</h2>
       <ol>
-        <li><h3>Você chama no WhatsApp</h3><p>Conte o que está sentindo e combine com a Juliana o melhor dia e horário.</p></li>
-        <li><h3>A Juliana avalia seus pés</h3><p>Ela ouve sua história, observa pele e unhas e explica o que pode ser feito.</p></li>
-        <li><h3>Vocês cuidam juntos</h3><p>O cuidado é feito com calma, e você sai com orientações para seguir em casa.</p></li>
+        <li><h3>Você chama no WhatsApp</h3><p>Conte o que está sentindo e tire suas dúvidas sobre serviços e valores.</p></li>
+        <li><h3>Combina o dia e o horário</h3><p>O atendimento é de terça a sábado, somente com hora marcada.</p></li>
+        <li><h3>Vem até a clínica</h3><p>Ela fica no Jardim Ponte Alta I, em Guarulhos. <a href="#local">Ver endereço</a></p></li>
       </ol>
     </div>
   </section>
 
   <section class="secao diferenciais" aria-labelledby="t-dif">
     <div class="miolo">
-      <h2 id="t-dif">Para você se sentir seguro e à vontade</h2>
+      <h2 id="t-dif">Tratamento específico para cada pé</h2>
       <ul>
-        <li><h3>Higiene e materiais esterilizados</h3><p>Instrumentos esterilizados e ambiente preparado para cada atendimento.</p></li>
-        <li><h3>Atendimento humanizado</h3><p>Escuta sem julgamento e explicação de cada etapa. Se algo incomodar, é só avisar.</p></li>
-        <li><h3>Horário agendado</h3><p>Um horário reservado para você, combinado antes pelo WhatsApp.</p></li>
+        <li><h3>Clínica especializada</h3><p>A Podologia é Arte é especializada em tratamento podal.</p></li>
+        <li><h3>Profissional com experiência</h3><p>Juliana tem experiência em tratamentos e soluções para os pés.</p></li>
+        <li><h3>Hora marcada</h3><p>Todos os atendimentos são agendados antes pelo WhatsApp.</p></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="secao local" id="local" aria-labelledby="t-local">
+    <div class="miolo">
+      <h2 id="t-local">Endereço e horários</h2>
+      <dl>
+        <div><dt>Onde fica</dt><dd><address>Av. José Rangel Filho, 884<br>Jardim Ponte Alta I, Guarulhos - SP<br>CEP 07179-350</address><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Jos%C3%A9%20Rangel%20Filho%2C%20884%20-%20Jardim%20Ponte%20Alta%20I%2C%20Guarulhos%20-%20SP%2C%2007179-350" target="_blank" rel="noopener">Como chegar</a></dd></div>
+        <div><dt>Quando atende</dt><dd><p>Terça a sábado, somente com hora marcada.</p><p>Domingo e segunda: fechada.</p></dd></div>
+        <div><dt>WhatsApp</dt><dd><a data-whatsapp data-numero href="https://wa.me/5511967036564">+55 11 96703-6564</a></dd></div>
+      </dl>
     </div>
   </section>
 
@@ -318,12 +364,12 @@ details p { padding: 0 3rem 1.5rem 0; max-width: 44rem; }
     <div class="miolo">
       <h2 id="t-faq">Perguntas frequentes</h2>
       <div class="lista">
-        <details><summary>O que faz uma podóloga?</summary><p>Cuida da saúde e do conforto dos pés: avalia pele e unhas, trata de calos, unhas encravadas e ressecamento, e orienta sobre os cuidados do dia a dia.</p></details>
-        <details><summary>O atendimento dói?</summary><p>A sensibilidade varia de pessoa para pessoa e conforme o cuidado necessário. Avise se sentir qualquer desconforto, para que o ritmo seja ajustado ou o procedimento interrompido.</p></details>
-        <details><summary>Tenho diabetes. Posso fazer podologia?</summary><p>Conte que tem diabetes já na primeira mensagem, para que a avaliação leve isso em conta. Olhe seus pés todos os dias e não corte calos por conta própria. Se notar ferida, mudança de cor, inchaço ou perda de sensibilidade, procure um serviço de saúde sem esperar pela consulta de podologia.</p></details>
-        <details><summary>A podologia substitui a consulta médica?</summary><p>Não. O cuidado podológico complementa o acompanhamento médico. Sinais de infecção, dor intensa ou feridas que não cicatrizam precisam de avaliação médica.</p></details>
-        <details><summary>De quanto em quanto tempo devo voltar?</summary><p>Depende das suas unhas, da sua pele e da sua rotina. A Juliana sugere um intervalo depois de avaliar os seus pés.</p></details>
-        <details><summary>Qual é o valor e onde fica o atendimento?</summary><p>Valores, local e horários disponíveis são informados pelo WhatsApp. <a data-whatsapp href="#agendar">Pergunte à Juliana</a>.</p></details>
+        <details><summary>Preciso marcar horário?</summary><p>Sim. O atendimento é somente com hora marcada, de terça a sábado. Domingo e segunda a clínica fica fechada.</p></details>
+        <details><summary>Quais são os serviços e os valores?</summary><p>Os serviços e valores são confirmados pelo WhatsApp. <a data-whatsapp href="https://wa.me/5511967036564">Pergunte à Juliana</a>.</p></details>
+        <details><summary>O que faz uma podóloga?</summary><p>De modo geral, a podologia cuida dos pés: observa a pele e as unhas e lida com queixas como calos, unhas encravadas e ressecamento.</p></details>
+        <details><summary>Podologia dói?</summary><p>A sensibilidade varia de pessoa para pessoa e conforme o cuidado necessário. Se sentir qualquer desconforto, avise na hora.</p></details>
+        <details><summary>Tenho diabetes. O que devo fazer?</summary><p>Conte que tem diabetes já na primeira mensagem. No dia a dia, examine seus pés diariamente. Se notar ferida, mudança de cor, inchaço ou perda de sensibilidade, procure um serviço de saúde sem esperar pelo horário na podologia.</p></details>
+        <details><summary>A podologia substitui a consulta médica?</summary><p>Não. Ela complementa o acompanhamento médico. Sinais de infecção, dor intensa ou feridas que não cicatrizam precisam de avaliação médica.</p></details>
       </div>
     </div>
   </section>
@@ -332,20 +378,19 @@ details p { padding: 0 3rem 1.5rem 0; max-width: 44rem; }
     <div class="miolo">
       <div>
         <h2 id="t-final">Vamos cuidar dos seus pés?</h2>
-        <p>Toque no botão e a mensagem já abre pronta. É só enviar para combinar sua avaliação.</p>
-        <noscript><p>Para abrir o WhatsApp por este botão, ative o JavaScript do navegador.</p></noscript>
+        <p>Toque no botão e a mensagem já abre pronta. É só enviar para combinar seu horário. Se preferir, anote o número: <a data-whatsapp data-numero href="https://wa.me/5511967036564">+55 11 96703-6564</a>.</p>
       </div>
-      <a class="botao" data-whatsapp href="#agendar"><svg aria-hidden="true"><use href="#zap"/></svg>Agendar pelo WhatsApp</a>
+      <a class="botao" data-whatsapp href="https://wa.me/5511967036564"><svg aria-hidden="true"><use href="#zap"/></svg>Agendar pelo WhatsApp</a>
     </div>
   </section>
 
 </main>
 
 <footer class="rodape">
-  <div class="miolo"><p>© <span id="ano">2026</span> Juliana Podóloga</p></div>
+  <div class="miolo"><p>© <span id="ano">2026</span> Podologia é Arte — Juliana Podóloga</p><p class="credito">Site criado por RECRIA</p></div>
 </footer>
 
-<a class="flutuante" data-whatsapp href="#agendar" aria-label="Agendar pelo WhatsApp"><svg aria-hidden="true"><use href="#zap"/></svg></a>
+<a class="flutuante" data-whatsapp href="https://wa.me/5511967036564" aria-label="Agendar pelo WhatsApp"><svg aria-hidden="true"><use href="#zap"/></svg></a>
 
 <script>
 // Monta o link de todos os botões a partir de WHATSAPP_NUMERO (no topo do arquivo).
@@ -355,8 +400,15 @@ document.querySelectorAll("[data-whatsapp]").forEach((botao) => {
   botao.target = "_blank";
   botao.rel = "noopener";
 });
-if (/^550+$/.test(WHATSAPP_NUMERO)) {
-  console.warn("Atenção: troque WHATSAPP_NUMERO, no topo do index.html, pelo número real.");
+// Mostra o número formatado: +55 11 96703-6564
+document.querySelectorAll("[data-numero]").forEach((texto) => {
+  texto.textContent = WHATSAPP_NUMERO.replace(/^(\d{2})(\d{2})(\d{4,5})(\d{4})$/, "+$1 $2 $3-$4");
+});
+// No celular, o botão flutuante aparece quando o botão do início sai da tela.
+const flutuante = document.querySelector(".flutuante");
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([item]) => flutuante.classList.toggle("oculto", item.isIntersecting))
+    .observe(document.querySelector(".hero .botao"));
 }
 document.getElementById("ano").textContent = new Date().getFullYear();
 </script>

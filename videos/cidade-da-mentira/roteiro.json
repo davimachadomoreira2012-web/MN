@@ -185,7 +185,7 @@
   {
    "quem": "S",
    "texto": "Por que a senhora mente *tanto?",
-   "emocao": "brave, direct, a little afraid",
+   "emocao": "curious, clear, asking a direct question",
    "pausa": 0.4
   },
   {
@@ -233,7 +233,7 @@
   {
    "quem": "S",
    "texto": "Mintam, gente! *Mintam!",
-   "emocao": "shouting, urgent, excited",
+   "emocao": "excited, loud, clear, calling everybody",
    "pausa": 0.25
   },
   {
@@ -245,7 +245,7 @@
   {
    "quem": "N",
    "texto": "Silêncio. Só o barulho das *ondas. Até que, lá no *fundo...",
-   "emocao": "whispering, very slow, holding breath",
+   "emocao": "quiet, low voice, very slow, suspenseful",
    "pausa": 0.7
   },
   {

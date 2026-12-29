@@ -15,6 +15,7 @@ arq = pasta / "tomadas/analise.json"; D = json.loads(arq.read_text(encoding="utf
 for f in sorted((pasta / "tomadas").glob("f??_?.wav")):
     if f.stem in D: continue
     a, _ = librosa.load(f, sr=R); g = librosa.pyin(a, fmin=65, fmax=600, sr=R)[0]; g = g[~np.isnan(g)]
+    if not len(g): g = np.array([900.])  # sussurro sem tom: fica por último na escolha
     D[f.stem] = dict(txt="".join(s.text for s in ouve(a)), f0=float(np.median(g)), st=float(np.std(12 * np.log2(g / np.median(g)))), dur=len(a) / R)
 arq.write_text(json.dumps(D, ensure_ascii=False), encoding="utf-8")
 

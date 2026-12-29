@@ -54,5 +54,17 @@ Exemplo completo do episódio 1. Precisa da narração em `vo.mp3` e dos tempos 
 As cenas foram escritas no tempo de `old.json`; `build.py` converte para a narração atual palavra por palavra.
 As correções de transcrição no começo de `build.py` valem só para este episódio.
 
+## Roteiro que já vem pronto
+- Usar as falas da pessoa palavra por palavra. Não publicar o roteiro dela neste repositório (é público).
+- Marcar cada corte pelo número da palavra (`A(15)` = início da palavra 15), não por segundos: 94% dos cortes
+  caíram a menos de 0,15 s de uma palavra, contra 70% no episódio 1.
+- História de mistério: piano triste discreto, cordas crescendo na carta, batida grave e silêncio total no fim.
+- Legenda com cor por personagem: narrador amarelo, mãe rosa, pai azul. Voz de mãe: Roberta
+  `RGymW84CSmfVugnA5tvA`; pai: Diego.
+
+## Créditos
+Consultar `vidiq_balance` antes de gravar, nunca calcular de cabeça. Há créditos diários grátis em
+`vidiq_daily_credits_claim`.
+
 ## Antes de publicar
 Mostrar o vídeo e esperar o "sim". Marcar como conteúdo feito com IA.

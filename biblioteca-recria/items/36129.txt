@@ -1,0 +1,12 @@
+nome: Sobre com faixa de bolhas
+h: 640
+tags: Canvas, Sobre, Estatísticas
+desc: Seção "sobre" com uma faixa de bolhas vivas em canvas, uma marca vazada no meio das bolhas, texto de missão e números que contam ao aparecer. Quatro paletas.
+prompt:
+Crie uma seção "Sobre" para um clube de astronomia amador chamado "Céu Aberto".
+
+Topo: uma faixa de largura total (cerca de 34% da largura, entre 170 e 250 px de altura) com um <canvas> cheio de centenas de bolhas coloridas que flutuam devagar, pulsam de leve e têm um pequeno brilho branco no canto. No meio-direita da faixa, recorte do campo de bolhas uma marca própria (um anel grosso com uma órbita elíptica inclinada e um círculo no centro) usando globalCompositeOperation = 'destination-out', para que o fundo apareça através da marca. À esquerda, o nome "CÉU ABERTO." em fonte pesada branca.
+
+Abaixo, em fundo escuro (#0c0d24): kicker centralizado na cor de destaque, um asterisco grande, uma linha de metadados com três rótulos em caixa alta entre duas linhas finas, e então duas colunas: à esquerda um título grande "Um clube pra quem não para de olhar pra cima." e um parágrafo; à direita uma grade 2×2 de estatísticas (1.840+ membros, 312 noites, 48.600 objetos, 27 países) com números grandes na cor de destaque e rótulos em monoespaçada.
+
+Interações: os números contam de 0 até o valor em 1,6 s com easing quando a seção entra na tela (IntersectionObserver). Quatro bolinhas trocam a paleta (azul, coral, verde-água e uma versão clara), mudando as cores das bolhas e as variáveis CSS da seção. Em telas estreitas as colunas empilham.

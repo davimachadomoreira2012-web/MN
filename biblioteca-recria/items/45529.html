@@ -1,0 +1,65 @@
+<style>
+.c{height:100%;min-height:440px;display:grid;place-items:center;background:#f2f2f0;font:13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif}
+.st{position:relative;width:min(760px,94%);height:340px;border-radius:36px;background:radial-gradient(120% 80% at 50% 0%,#1a1a1d,#000 70%);overflow:hidden;perspective:900px;outline:none;touch-action:pan-y;cursor:grab}
+.st:focus-visible{box-shadow:0 0 0 3px #3b82f6}
+.st.drag{cursor:grabbing}
+.cv{position:absolute;left:50%;top:34px;width:190px;height:190px;margin-left:-95px;border-radius:10px;transition:transform .7s cubic-bezier(.25,1.25,.4,1),filter .5s;-webkit-box-reflect:below 3px linear-gradient(transparent 62%,#ffffff30);overflow:hidden;cursor:pointer;box-sizing:border-box;padding:12px;font:700 10px/1.2 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.cv b{position:relative;z-index:1}
+#covers{position:absolute;inset:0;perspective:900px}
+.floor{position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(transparent,#000 70%);pointer-events:none;z-index:50}
+.meta{position:absolute;left:0;right:0;bottom:30px;text-align:center;color:#fff;z-index:60;pointer-events:none}
+.meta b{display:block;font-size:17px}.meta span{color:#ffffff88;font-size:12px}
+.nav{position:absolute;inset:auto 18px 26px;display:flex;justify-content:space-between;z-index:61;pointer-events:none}
+.nav button{pointer-events:auto;width:36px;height:36px;border-radius:50%;border:1px solid #ffffff30;background:#ffffff12;color:#fff;cursor:pointer;font-size:16px}
+@media (prefers-reduced-motion:reduce){.cv{transition:none}}
+</style>
+<div class="c"><div class="st" id="st" tabindex="0" aria-label="Capas: use as setas">
+  <div id="covers"></div><div class="floor"></div>
+  <div class="meta"><b id="t"></b><span id="a"></span></div>
+  <div class="nav"><button id="pv" aria-label="Anterior">‹</button><button id="nx" aria-label="Próxima">›</button></div>
+</div></div>
+<script>
+{
+  // dez capas desenhadas em código
+  const C = [
+    ['Maré Baixa', 'Coral Azul', 'repeating-radial-gradient(circle at 0 100%,#0e3b3f 0 10px,#e8f1ea 10px 13px)', '#e8f1ea'],
+    ['Violeta', 'Quarto 9', 'radial-gradient(circle at 60% 55%,#c4b5fd 0 6%,#7c3aed 22%,#4c1d95 40%,#1e0b3a 70%)', '#fff'],
+    ['Rosa Estático', 'Mariposa', 'radial-gradient(circle at 50% 62%,#2b1d24 0 34%,#fff8 34.5% 35.5%,transparent 36%),linear-gradient(#d9a3b4,#c88ea1)', '#2b1d24'],
+    ['Janela Velha', 'Casa Térrea', 'radial-gradient(ellipse 30% 22% at 50% 38%,#d8ecff 98%,transparent),linear-gradient(90deg,#7a3e1d 30%,#2b4a6b 30% 70%,#7a3e1d 70%)', '#ffe7c7'],
+    ['Pipa', 'Domingo', 'linear-gradient(45deg,transparent 46%,#f97316 46% 54%,transparent 54%),radial-gradient(circle at 30% 75%,#fff 0 14%,transparent 15%),linear-gradient(#1d4ed8,#60a5fa)', '#fff'],
+    ['Campo', 'Sol das Seis', 'radial-gradient(circle at 70% 30%,#fde047 0 14%,transparent 15%),radial-gradient(ellipse 90% 40% at 30% 100%,#3f7d3a 98%,transparent),linear-gradient(#fef3c7,#a3d8f4)', '#1f3d1c'],
+    ['Corte', 'Linha Fina', 'linear-gradient(120deg,#f5efe6 52%,#e11d48 52% 60%,#0f766e 60%)', '#111'],
+    ['Neon Leve', 'Mar Aberto', 'conic-gradient(from 200deg at 50% 60%,#22d3ee,#a3e635,#f472b6,#22d3ee)', '#111'],
+    ['Areia', 'Duna', 'radial-gradient(ellipse 120% 50% at 20% 100%,#c2763b 98%,transparent),radial-gradient(ellipse 120% 50% at 90% 85%,#e0a066 98%,transparent),linear-gradient(#ffe2b8,#f7c58f)', '#4a2511'],
+    ['Inverno', 'Gelo Fino', 'radial-gradient(circle at 25% 30%,#fff 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,#fff 0 2px,transparent 3px),linear-gradient(#94a3b8,#1e293b)', '#fff']
+  ];
+  const st = root.getElementById('st'), box = root.getElementById('covers');
+  box.innerHTML = C.map(([t, , g, ink], i) => `<div class="cv" data-i="${i}" style="background:${g};color:${ink}"><b>${t}</b></div>`).join('');
+  const els = [...box.children];
+  let cur = 2;
+  function render() {
+    els.forEach((el, i) => {
+      const o = i - cur, a = Math.abs(o), s = Math.sign(o);
+      el.style.transform = o === 0 ? 'translateZ(60px)' : `translateX(${s * (150 + (a - 1) * 46)}px) translateZ(${-a * 40}px) rotateY(${-s * 58}deg)`;
+      el.style.zIndex = 40 - a;
+      el.style.filter = `brightness(${o === 0 ? 1 : Math.max(.35, .8 - a * .1)})`;
+    });
+    root.getElementById('t').textContent = C[cur][0];
+    root.getElementById('a').textContent = C[cur][1];
+  }
+  const go = i => { cur = Math.max(0, Math.min(C.length - 1, i)); render(); };
+  box.addEventListener('click', e => { const el = e.target.closest('.cv'); if (el && !moved) go(+el.dataset.i); });
+  root.getElementById('pv').addEventListener('click', () => go(cur - 1));
+  root.getElementById('nx').addEventListener('click', () => go(cur + 1));
+  st.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { go(cur - 1); e.preventDefault(); } if (e.key === 'ArrowRight') { go(cur + 1); e.preventDefault(); } });
+  // roda do mouse: só o gesto horizontal, para não travar a rolagem da página
+  let wl = 0;
+  st.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); const n = performance.now(); if (n - wl > 220) { wl = n; go(cur + Math.sign(e.deltaX)); } }, {passive: false});
+  // arrastar
+  let sx = null, moved = false;
+  st.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; sx = e.clientX; moved = false; st.classList.add('drag'); });
+  addEventListener('pointermove', e => { if (sx === null) return; const d = e.clientX - sx; if (Math.abs(d) > 60) { go(cur - Math.sign(d)); sx = e.clientX; moved = true; } });
+  addEventListener('pointerup', () => { sx = null; st.classList.remove('drag'); setTimeout(() => moved = false, 0); });
+  render();
+}
+</script>

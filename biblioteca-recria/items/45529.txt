@@ -1,0 +1,13 @@
+nome: Cover flow de capas
+h: 440
+tags: Carrossel, Capas, 3D
+desc: Capas giram em perspectiva num palco preto arredondado, com reflexo no chão e uma mola suave. Clique, arraste, use as setas ou o gesto horizontal.
+prompt:
+Crie um cover flow num palco preto de cantos bem arredondados (36 px, até 760 px de largura, 340 px de altura) com um leve brilho radial no topo.
+
+- 10 capas quadradas de 190 px desenhadas em código (gradientes e formas, cada uma com um título pequeno em caixa alta).
+- A capa ativa fica reta e à frente (translateZ(60px)). As outras ficam para os lados com translateX(±(150 + (|o|−1) × 46) px), translateZ(−|o| × 40 px) e rotateY(∓58°), mais escuras quanto mais longe.
+- Reflexo embaixo de cada capa com -webkit-box-reflect e um gradiente preto no chão para o reflexo sumir.
+- Transição de 0,7 s com mola (cubic-bezier(.25,1.25,.4,1)).
+- Título e artista da capa ativa centralizados embaixo.
+- Navegação: clicar numa capa, botões ‹ ›, setas do teclado (o palco tem tabindex), arrastar de lado (a cada 60 px troca uma capa) e roda do mouse apenas no gesto horizontal, para não travar a rolagem da página.

@@ -1,0 +1,14 @@
+nome: Hero fraturado
+h: 520
+tags: Hero, 3D, Rolagem
+desc: O fundo é um cartaz cortado em peças que voam do espaço 3D e se encaixam do centro para fora. Uma rolagem (aqui num controle) separa as peças de novo.
+prompt:
+Crie um hero de landing page cujo fundo é um único "cartaz" cortado em 10×6 peças com CSS 3D (sem WebGL).
+
+O cartaz: fundo azul-lavanda claro com um grande arco azul-escuro saindo de baixo, com borda mais clara e um brilho suave no canto superior esquerdo, tudo feito com gradientes. Cada peça usa o mesmo background com background-size de 1000% × 600% e background-position calculado pela linha/coluna, para que juntas formem a imagem inteira, com uma fina linha clara entre elas.
+
+Entrada: cada peça começa num ponto aleatório do espaço (translate3d com z bem negativo e rotações em X e Y) e transparente. Depois volta para o lugar com transition de 1,2 s em cubic-bezier(.16,.84,.24,1), com atraso proporcional à distância do centro, criando uma onda que se encaixa do centro para as bordas. O texto aparece no fim.
+
+Saída com rolagem: um valor de progresso de 0 a 1 (ligado ao scroll da página; na demo um <input type=range>) empurra as peças para fora e para a frente, girando e sumindo, começando pelas do centro. O texto sobe e desaparece junto.
+
+Conteúdo por cima: navegação simples, kicker "APRESENTANDO", título grande "Tudo no seu lugar", subtítulo e dois botões (um preto, um vidro claro). Inclua um botão "Montar de novo" que repete a entrada.

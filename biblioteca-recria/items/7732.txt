@@ -1,0 +1,12 @@
+nome: Cards de destino com tilt
+h: 460
+tags: Card, Tilt 3D, Viagem
+desc: Cards de viagem com paisagem de fundo, degradê na cor do lugar, botão de vidro e inclinação 3D que segue o cursor com um brilho.
+prompt:
+Crie dois cards de destino de viagem lado a lado (250×350 px, cantos de 20 px) em fundo claro.
+
+- Fundo de cada card: uma paisagem ilustrada em SVG (montanhas com neve e floresta em verdes num; skyline de prédios num pôr do sol roxo e laranja no outro), levemente ampliada.
+- Por cima, um degradê de transparente para a cor do lugar (verde-escuro / roxo) na parte de baixo.
+- Conteúdo embaixo: nome do destino grande, linha "1.280 hospedagens · 32 roteiros" e um botão de vidro (fundo branco translúcido com backdrop-filter) "Explorar agora →" cuja seta anda 4 px no hover.
+- Tilt 3D: em pointermove calcule a posição relativa e aplique perspective(900px) rotateX/rotateY até 12° para cada lado; o conteúdo fica em translateZ(40px) para dar profundidade. Um brilho radial branco segue o cursor (mix-blend-mode: overlay). Ao sair, volta ao normal com transição suave de 0,5 s.
+- A sombra cresce no hover.

@@ -1,0 +1,15 @@
+nome: Agenda do dia
+h: 540
+tags: Calendário, Timeline, Widget
+desc: Cartão de agenda com faixa da semana, linha do tempo por hora, linha vermelha do agora, tarefas com checkbox, eventos com faixa colorida e um popover para adicionar itens.
+prompt:
+Crie um widget de agenda diária em formato de cartão branco (350 px de largura, cantos de 24 px, sombra suave) sobre fundo cinza bem claro.
+
+Estrutura:
+1. Cabeçalho: ícone de calendário num quadrado com borda, título "Agenda" e uma linha de resumo do dia selecionado (ex.: "seg, 7 dez · 1 evento, 1/2 tarefas"). À direita, um botão preto quadrado com "+" que gira 45° quando abre o popover.
+2. Faixa da semana: 7 colunas (SEG a DOM) com a sigla pequena em cinza, o número do dia e até 3 pontinhos indicando quantos itens o dia tem. O dia selecionado vira um bloco preto com texto branco; o número de hoje fica vermelho.
+3. Linha do tempo: caixa com borda e rolagem vertical, uma linha por hora (7h às 21h, 56 px cada), hora pequena à esquerda. Tarefas aparecem como pílulas brancas com checkbox, texto riscado quando concluídas e o horário com um pontinho verde. Eventos aparecem como blocos amarelo-claros com borda esquerda amarela, título em negrito e "início – fim · local".
+4. Uma linha vermelha com bolinha marca a hora atual (só no dia de hoje) e se atualiza a cada 30 s. Ao abrir, role a timeline até 1 h antes de agora.
+5. O botão "+" abre um popover com campo de texto, campo de horário, opção Tarefa/Evento e botão "Adicionar ao dia". Ao enviar, o item entra no dia selecionado, ordenado por horário.
+
+Movimento: cards entram com fade + subida de 6 px em sequência ao trocar de dia; popover abre com scale de 0,92 a 1. Dados de exemplo calculados a partir da data de hoje.
